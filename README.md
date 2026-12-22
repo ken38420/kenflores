@@ -2,13 +2,13 @@
 
 **Site : [ken38420.github.io/kenflores](https://ken38420.github.io/kenflores/)**
 
-Étudiant-ingénieur Arts et Métiers à l'ECAM LaSalle Lyon (promotion 2027) : conception mécanique, qualité et industrie du futur, avec un semestre d'ingénierie aérospatiale au Politecnico di Milano. Stage de fin d'études chez Safran Electronics & Defense en 2027.
+Étudiant-ingénieur Arts et Métiers à l'ECAM LaSalle Lyon (promotion 2027) : conception mécanique, qualité et industrie du futur, avec un semestre d'ingénierie aérospatiale au Politecnico di Milano. Stage de fin d'études en qualité industrielle en 2027.
 
 ![Aperçu du site](assets/apercu.jpg)
 
 ## Ce qu'on y trouve
 
-- **7 projets**, chacun sur sa propre page avec une adresse partageable : quille de télécabine (Expleo), châssis de Formula Student, AuraFlow, habitat de ballon stratosphérique GEM-GCR (PoliSpace), mât rotor d'hélicoptère, ouvrages en acier (Fradem), KBE.
+- **7 projets**, chacun sur sa propre page avec une adresse partageable : quille de télécabine (Expleo), châssis de Formula Student, AuraFlow, habitat de ballon stratosphérique GEM-GCR (PoliSpace), mât rotor d'hélicoptère, ouvrages en acier, KBE.
 - **Un semestre à Milan** : quatre cours d'ingénierie aérospatiale et leurs projets.
 - **Parcours et compétences** : frise formation / expériences, outils avec l'endroit où je m'en suis servi.
 

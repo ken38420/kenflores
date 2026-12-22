@@ -171,7 +171,7 @@ function build(THREE) {
     for (const x of [-0.9, 0.7]) for (const z of [0.56, -0.56]) { const w = ring(0.2, 0, thinMat, 24); w.rotation.x = Math.PI / 2; w.position.set(x, 0.18, z); g.add(w); }
     return g;
   };
-  // Mât de brise-roche hydraulique (Fradem) : platine à 6 goujons, mât, passerelle, échelle à crinoline, bras
+  // Mât de brise-roche hydraulique : platine à 6 goujons, mât, passerelle, échelle à crinoline, bras
   const breaker = () => {
     const g = new THREE.Group();
     g.add(cyl(0.55, 0.08, 0, { gen: 6 }));
@@ -205,7 +205,7 @@ function build(THREE) {
     return g;
   };
 
-  const makers = [['gem-gcr', gem, 1.5], ['efst', chassis, 2.2], ['mat-rotor', mast, 1.7], ['expleo', cabin, 1.6], ['auraflow', gantry, 1.9], ['fradem', breaker, 1.8], ['kbe', bracket, 1.5]];
+  const makers = [['gem-gcr', gem, 1.5], ['efst', chassis, 2.2], ['mat-rotor', mast, 1.7], ['expleo', cabin, 1.6], ['auraflow', gantry, 1.9], ['ouvrages-acier', breaker, 1.8], ['kbe', bracket, 1.5]];
   const labels = document.createElement('div');
   labels.className = 'orbit-labels';
   stage.appendChild(labels);
