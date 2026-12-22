@@ -25,7 +25,7 @@ Aucun outil de build : GitHub Pages sert les fichiers tels quels.
 | Fichier | Rôle |
 | --- | --- |
 | `entreprises/` | Pages commerciales de KBE : une page par offre, réalisations, demande de devis, mentions légales |
-| `assets/css/entreprises.css`, `assets/js/devis.js`, `assets/fonts/` | Styles, formulaire et police de ces pages |
+| `assets/css/entreprises.css`, `assets/js/devis.js`, `assets/js/pli.js`, `assets/fonts/` | Styles, formulaire, tôle à plier et police de ces pages |
 | `sitemap.xml` | Liste des pages pour les moteurs de recherche, à compléter à chaque nouvelle page |
 | `index.html` | Tout le contenu, découpé en vues (`data-view`) ; l'ancre de l'URL choisit la vue affichée |
 | `assets/css/site.css` | Styles et tokens de couleur (clair, sombre, bandes de nuit) |
