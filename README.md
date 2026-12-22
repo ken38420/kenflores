@@ -2,13 +2,13 @@
 
 **Site : [ken38420.github.io/kenflores](https://ken38420.github.io/kenflores/)**
 
-Étudiant-ingénieur Arts et Métiers à l'ECAM LaSalle Lyon (promotion 2027) : conception mécanique, qualité et industrie du futur, avec un semestre d'ingénierie aérospatiale au Politecnico di Milano. Stage de fin d'études chez Safran Electronics & Defense en 2027.
+Étudiant-ingénieur Arts et Métiers à l'ECAM LaSalle Lyon (promotion 2027) : conception mécanique, qualité et industrie du futur, avec un semestre d'ingénierie aérospatiale au Politecnico di Milano. Stage de fin d'études en qualité industrielle en 2027.
 
 ![Aperçu du site](assets/apercu.jpg)
 
 ## Ce qu'on y trouve
 
-- **7 projets**, chacun sur sa propre page avec une adresse partageable : quille de télécabine (Expleo), châssis de Formula Student, AuraFlow, habitat de ballon stratosphérique GEM-GCR (PoliSpace), mât rotor d'hélicoptère, ouvrages en acier (Fradem), KBE.
+- **7 projets**, chacun sur sa propre page avec une adresse partageable : quille de télécabine (Expleo), châssis de Formula Student, AuraFlow, habitat de ballon stratosphérique GEM-GCR (PoliSpace), mât rotor d'hélicoptère, ouvrages en acier, KBE.
 - **Un semestre à Milan** : quatre cours d'ingénierie aérospatiale et leurs projets.
 - **Parcours et compétences** : frise formation / expériences, outils avec l'endroit où je m'en suis servi.
 
@@ -24,6 +24,9 @@ Aucun outil de build : GitHub Pages sert les fichiers tels quels.
 
 | Fichier | Rôle |
 | --- | --- |
+| `entreprises/` | Pages commerciales de KBE : une page par offre, réalisations, demande de devis, mentions légales |
+| `assets/css/entreprises.css`, `assets/js/devis.js`, `assets/js/pli.js`, `assets/fonts/` | Styles, formulaire, tôle à plier et police de ces pages |
+| `sitemap.xml` | Liste des pages pour les moteurs de recherche, à compléter à chaque nouvelle page |
 | `index.html` | Tout le contenu, découpé en vues (`data-view`) ; l'ancre de l'URL choisit la vue affichée |
 | `assets/css/site.css` | Styles et tokens de couleur (clair, sombre, bandes de nuit) |
 | `assets/js/site.js` | Navigation entre vues, vue éclatée, visionneuse d'images, copie de l'adresse |
