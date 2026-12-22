@@ -490,6 +490,9 @@ dialog p{font-size:15px;color:var(--on-night);margin:12px 0 0;text-align:center}
 @media (max-width:640px){.project > .pager{grid-template-columns:1fr 1fr}.pg.all{grid-column:1/-1;order:3}}
 
 @media (max-width:400px){.bar .wrap{gap:10px}.bar nav{gap:12px}.bar nav a{font-size:13px}.mark{font-size:16px}}
+/* petit écran : le lien Contact reste dans le haut de page, on garde la place pour Entreprises */
+@media (max-width:480px){.bar nav{gap:12px}.bar nav a[href="#contact"]{display:none}}
+@media (max-width:360px){.bar .wrap{gap:8px;padding-inline:12px}.bar nav{gap:8px}.bar nav a{font-size:12px}.mark{font-size:15px}}
 
 /* contact : bande de nuit qui ferme chaque vue */
 .contact .btn:not(.solid){border-color:var(--glass-edge);color:var(--on-night);background:var(--glass)}
