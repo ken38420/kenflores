@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -15,11 +15,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#071426">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23071426'/%3E%3Cellipse cx='32' cy='20' rx='18' ry='6' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3Cpath d='M14 20v24a18 6 0 0 0 36 0V20' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preload" href="../../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1D3BEA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231D3BEA'/%3E%3Cellipse cx='32' cy='20' rx='18' ry='6' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3Cpath d='M14 20v24a18 6 0 0 0 36 0V20' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
 <link rel="stylesheet" href="../../assets/css/entreprises.css">
+<link rel="stylesheet" href="../../assets/css/piece.css">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Service", "name": "Tableaux de bord de production Power BI", "description": "TRS, rebuts, retards et charge atelier sur un seul écran Power BI ou Excel, à partir de vos fichiers existants. Pour PME industrielles, prix fixe au devis.", "url": "https://ken38420.github.io/kenflores/entreprises/tableaux-de-bord-power-bi/", "provider": {"@type": "ProfessionalService", "name": "KBE", "url": "https://ken38420.github.io/kenflores/entreprises/"}, "areaServed": ["Lyon", "Grenoble", "Fougères", "Rennes", "Toulouse", "France"]}
 </script>
@@ -28,7 +29,7 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="../../entreprises/">KBE</a>
+    <a class="mark" href="../../entreprises/">KBE<span>Bureau d’études mécanique</span></a>
     <nav aria-label="Navigation">
       <a href="../../entreprises/#offres">Offres</a>
       <a href="../../entreprises/realisations/">Réalisations</a>
@@ -40,9 +41,9 @@
   <header class="p-hero illustre">
     <div class="wrap">
       <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../entreprises/">KBE</a><span aria-current="page">Tableaux de bord</span></nav>
-      <div class="ouv pile"><div><h1>Tableaux de bord de production sous Power BI</h1>
-      <p class="p-lede">Savoir le lundi matin quelle machine perd du temps et quelle commande va partir en retard, sans refaire le tableau à la main.</p>
-      <div class="ctas"><a class="btn solid" href="../../entreprises/devis/?sujet=powerbi">Demander un devis</a><a class="btn" href="tel:+33665083346">06 65 08 33 46</a></div></div><div class="visuel"><div class="demo-tdb" data-tableau>
+      <div class="ouv pile"><div><h1>Vos chiffres d’atelier sur un seul écran.</h1>
+      <p class="p-lede">TRS, rebuts et retards sous Power BI, sans refaire le tableau à la main.</p>
+      <div class="ctas"><a class="btn solid" href="../../entreprises/devis/?sujet=powerbi">Envoyer un fichier</a><a class="btn" href="tel:+33665083346">06 65 08 33 46</a></div></div><div class="visuel"><div class="demo-tdb" data-tableau>
         <div class="commandes"><fieldset class="choix" hidden><legend class="cache-v">Machine affichée</legend><label><input type="radio" name="p3-m" value="tout" checked><span>Atelier</span></label><label><input type="radio" name="p3-m" value="c1"><span>Centre 1</span></label><label><input type="radio" name="p3-m" value="t2"><span>Tour 2</span></label><label><input type="radio" name="p3-m" value="c3"><span>Centre 3</span></label></fieldset>
         <div class="reglage" hidden><label for="p3-a">Et si les réglages baissaient ?</label><input id="p3-a" type="range" min="0" max="50" step="any" value="0"><output for="p3-a">0 %</output></div></div>
         <div class="tdb"><div class=""><p class="k">TRS de la semaine</p><p class="v" data-v="trs">68 %</p><p class="o">objectif 75 %</p></div><div class=""><p class="k">Rebuts</p><p class="v" data-v="rebuts">2,4 %</p><p class="o">objectif 2 %</p></div><div class=""><p class="k">Temps utile</p><p class="v" data-v="utile">81,6 h</p><p class="o" data-v=ouv>sur 120 h ouvertes</p></div><div class="gain"><p class="k">Temps gagné</p><p class="v" data-v="gagne">0,0 h</p><p class="o">par semaine</p></div>
@@ -51,32 +52,30 @@
       </div><p class="note">Choisissez une machine, puis réduisez les réglages : les chiffres se recalculent. Données fictives. Vos indicateurs et vos règles de calcul remplacent ceux-ci.</p></div></div>
     </div>
   </header>
-  <section class="sec serre alt">
+  <section class="sec serre">
     <div class="wrap bloc">
       <h2 class="pg-h">Ce que je mets en place</h2>
       <div><div class="duo"><ul class="liste"><li>Un écran unique, en Power BI ou en Excel</li><li>TRS, rebuts par cause, retards de livraison, charge atelier</li><li>Des calculs expliqués et vérifiés avec vous</li><li>Une notice courte pour la mise à jour</li></ul><div class="txt"><p>Je garde vos fichiers et votre ERP tels qu’ils sont. On commence par une ou deux questions auxquelles vous voulez répondre chaque semaine, et on ajoute le reste seulement si ça sert.</p><p>Le prix est fixe et annoncé au devis. Tout se fait à distance.</p></div></div></div>
     </div>
   </section>
-  <section class="sec serre">
+  <section class="sec serre plus">
     <div class="wrap">
-      <h2 class="pg-h">Comment ça se passe</h2>
-      <div><ol class="etapes"><li><b>1</b><h3>Vous choisissez une question</h3><p>Par exemple : où part le temps sur le centre 3 ?</p></li><li><b>2</b><h3>Vous envoyez un extrait</h3><p>Les noms de clients peuvent être masqués. Je vous dis ce qui est faisable.</p></li><li><b>3</b><h3>Vous testez</h3><p>Une première version, avec vos vrais chiffres.</p></li><li><b>4</b><h3>Vous reprenez la main</h3><p>J’ajuste, puis je vous montre comment le mettre à jour.</p></li></ol></div>
-    </div>
-  </section>
-  <section class="sec serre alt">
-    <div class="wrap bloc">
-      <h2 class="pg-h">Ce qu’il me faut pour chiffrer</h2>
-      <div><ul class="liste"><li>Un extrait de vos fichiers Excel ou de votre ERP</li><li>La règle de calcul que vous utilisez, si elle existe</li><li>Une personne qui connaît les données</li></ul></div>
+      <h2 class="pg-h">En détail</h2>
+      <div class="faq">
+        <details><summary>Comment ça se passe</summary><div class="dt"><div><ol class="etapes"><li><b>1</b><h3>Vous choisissez une question</h3><p>Par exemple : où part le temps sur le centre 3 ?</p></li><li><b>2</b><h3>Vous envoyez un extrait</h3><p>Les noms de clients peuvent être masqués. Je vous dis ce qui est faisable.</p></li><li><b>3</b><h3>Vous testez</h3><p>Une première version, avec vos vrais chiffres.</p></li><li><b>4</b><h3>Vous reprenez la main</h3><p>J’ajuste, puis je vous montre comment le mettre à jour.</p></li></ol></div></div></details>
+        <details><summary>Ce qu’il me faut pour chiffrer</summary><div class="dt"><div><ul class="liste"><li>Un extrait de vos fichiers Excel ou de votre ERP</li><li>La règle de calcul que vous utilisez, si elle existe</li><li>Une personne qui connaît les données</li></ul></div></div></details>
+      </div>
     </div>
   </section>
   <script src="../../assets/js/tableau.js" defer></script>
 
   <section class="contact court" aria-labelledby="fin-t">
     <div class="wrap">
-      <h2 id="fin-t">Un sujet en tête&nbsp;?</h2>
-      <p>Envoyez-le, même incomplet&nbsp;: une photo, un croquis ou un vieux plan suffisent pour commencer. Vous avez une réponse sous 24&nbsp;h les jours ouvrés.</p>
-      <div class="ctas"><a class="btn solid" href="../../entreprises/devis/?sujet=powerbi">Demander un devis</a><a class="btn" href="tel:+33665083346">06 65 08 33 46</a><a class="btn" href="mailto:ken38420@gmail.com">ken38420@gmail.com</a></div>
+      <h2 id="fin-t">Un fichier suffit.</h2>
+      <p>Réponse sous 24&nbsp;h, jours ouvrés.</p>
+      <div class="ctas"><a class="btn solid" href="../../entreprises/devis/?sujet=powerbi">Envoyer un fichier</a><a class="btn" href="tel:+33665083346">06 65 08 33 46</a><a class="btn" href="mailto:ken38420@gmail.com">ken38420@gmail.com</a></div>
       <div class="foot">
+        <nav aria-label="Toutes les pages"><a href="../../entreprises/conception-outillages/">Outillage</a><a href="../../entreprises/mise-en-plan-tolerie-mecano-soudure/">Mises en plan</a><a href="../../entreprises/tableaux-de-bord-power-bi/">Tableau de bord</a><a href="../../entreprises/dossier-premier-article-en-9102/">Dossier EN 9102</a><a href="../../entreprises/realisations/">Réalisations</a><a href="../../entreprises/etudes-de-cas/">Études de cas</a><a href="../../entreprises/devis/?sujet=qualite">Appui qualité</a></nav>
         <p>KBE, Ken Flores, entrepreneur individuel (EI). SIREN 918 549 767. <a href="../../entreprises/mentions-legales/">Mentions légales et données personnelles</a></p>
         <p><a href="../../index.html">Portfolio et parcours de Ken Flores</a></p>
       </div>
