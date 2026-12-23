@@ -259,3 +259,20 @@ html{scroll-behavior:smooth}
 .barre-tel{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:30;padding:10px 16px;background:#050B16;border-top:1px solid #24324A;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}.barre-tel.vu{transform:none;visibility:visible}
 .barre-tel .btn{flex:1;color:#fff;border-color:#4a5d7c;white-space:nowrap;padding:14px 10px}.barre-tel .solid{flex:1.6;border-color:var(--blue-btn)}.accueil ~ .contact{padding-bottom:100px}}
 @media(max-width:520px){.tabs button{padding:0 14px;font-size:15px;min-height:46px}}
+
+/* études de cas */
+.etude{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3.5vw,40px)}
+.etude .pg-h{max-width:22em;margin:0}
+.etude > .note{margin:-14px 0 0}
+.etude h3{font-size:20px;line-height:1.2;margin:0 0 12px}
+.etude .liste li:first-child{border-top:0;padding-top:0}
+.etude .defile{overflow-x:auto}
+.etude .planche svg{display:block;width:100%;min-width:600px;max-width:860px;margin:0 auto;font-family:var(--sans)}
+.chiffres{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chiffres > div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.chiffres dd{margin:0 0 4px;font-size:clamp(23px,2.4vw,30px);font-weight:700;line-height:1.1}
+.chiffres dt{font-size:15px;line-height:1.4;color:var(--ink-2)}
+.glisser{display:none}
+@media (max-width:680px){.glisser{display:inline}}
+.chez-vous{max-width:46em;margin:0}
+@media (max-width:520px){.chiffres{grid-template-columns:minmax(0,1fr)}}
