@@ -276,3 +276,17 @@ html{scroll-behavior:smooth}
 @media (max-width:680px){.glisser{display:inline}}
 .chez-vous{max-width:46em;margin:0}
 @media (max-width:520px){.chiffres{grid-template-columns:minmax(0,1fr)}}
+
+/* appui qualité : AMDEC à manipuler */
+.demo-amdec{display:grid;gap:18px;justify-items:start}
+.demo-amdec > p{margin:0}
+.demo-amdec .cas-n{font-size:20px;font-weight:600}
+.notes3{width:100%;max-width:460px}
+.notes3[hidden]{display:none}
+.notes3 .reglage{margin:0;max-width:none}
+.notes3 .reglage label{min-width:5.6em}
+.crit{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.crit b{font-size:clamp(64px,8vw,112px);line-height:.9;font-weight:800;letter-spacing:-.04em;min-width:1.7em;font-variant-numeric:tabular-nums}
+.demo-amdec .calc{font-variant-numeric:tabular-nums}
+.demo-amdec .btn[hidden]{display:none}
+.demo-amdec .note{color:var(--on-night-2)}

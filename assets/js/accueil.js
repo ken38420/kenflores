@@ -82,7 +82,7 @@ let g;can.addEventListener('pointerdown',e=>{g=[e.clientX,e.clientY,az,el];can.s
 new ResizeObserver(veut).observe(can);
 va(courant,2200);
 }
-const detail={outillage:'conception-outillages/',plans:'mise-en-plan-tolerie-mecano-soudure/',tableau:'tableaux-de-bord-power-bi/',fai:'dossier-premier-article-en-9102/'};
+const detail={outillage:'conception-outillages/',plans:'mise-en-plan-tolerie-mecano-soudure/',tableau:'tableaux-de-bord-power-bi/',fai:'dossier-premier-article-en-9102/',qualite:'appui-qualite-8d-amdec/'};
 const bouton={outillage:'Envoyer une photo',plans:'Envoyer une photo',tableau:'Envoyer un fichier',fai:'Envoyer un plan',qualite:'Décrire le problème'};
 const cta=document.querySelector('.tx .cta'),prix=document.getElementById('prix'),plus=document.getElementById('plus');
 function choix(n){
