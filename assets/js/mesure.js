@@ -3,7 +3,7 @@
    N'envoie jamais ce que le visiteur tape. Réglages et lecture des chiffres : README, « Mesure de fréquentation ». */
 (function(){
   'use strict';
-  var ID = '';                               /* identifiant du site dans Umami ; vide = aucune mesure */
+  var ID = '424aa674-35c0-4019-bf53-56072c27a936';                             /* identifiant du site dans Umami ; vide = aucune mesure */
   var SCRIPT = 'https://cloud.umami.is/script.js';
   var HOTES = ['enodeo.fr', 'www.enodeo.fr']; /* rien n'est compté ailleurs (aperçus, copie locale) */
   var CLE = 'umami.disabled';                /* clé lue aussi par Umami : « ne pas compter cet appareil » */
