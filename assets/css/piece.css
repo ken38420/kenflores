@@ -39,3 +39,5 @@ h1,h2,h3{font-weight:600}
 @media(max-width:820px){.mark img{height:25px}.ligne{--h:52px;margin-bottom:24px}.ligne svg{margin-left:58%}.foot{padding:36px 0 32px}}
 @media(max-width:560px){.bar nav a[href$="#offres"]{display:none}.mark img{height:23px}}
 @media(max-width:360px){.mark img{height:20px}}
+/* Formulaire de devis (Tally intégré) */
+.form-tally{max-width:640px}.form-tally iframe{display:block;border:0;width:100%}.form-tally .etat{margin-top:8px;font-size:15px;color:var(--ink-2)}
