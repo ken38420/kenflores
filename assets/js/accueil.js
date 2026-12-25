@@ -1,11 +1,12 @@
-/* Accueil du site : une même pièce, cinq états (bridée, dessinée, comptée, repérée, démontée).
+/* Accueil du site : une même pièce, seule à l'arrivée, puis cinq états, un par offre (bridée, dessinée, comptée, repérée, démontée).
+   Aucune offre n'est choisie d'office : le visiteur choisit, ou l'adresse le fait (/#outillage, #plans, #tableau, #fai, #qualite).
    Three.js est chargé à part ; sans WebGL, une image fixe prend la place de la pièce. */
 {
 const can=document.getElementById('piece'),ouv=can.parentNode,rep=document.querySelector('.rep'),FOND=0x1D3BEA;
 const mots={outillage:['Je dessine le montage qui tient votre pièce.','400 à 2 000 €'],plans:['Vos plans, prêts pour l’atelier.','60 €/h'],tableau:['Vos chiffres d’atelier sur un seul écran.','Sur devis'],fai:['Chaque cote repérée, le dossier rempli.','Dès 300 €'],qualite:['On démonte le problème et on trouve la cause.','250 € la demi-journée']};
 const sujet={outillage:'outillage',plans:'plans',tableau:'powerbi',fai:'fai',qualite:'qualite'};
 const bts=[...document.querySelectorAll('.cinq button')],mot=document.getElementById('mot');
-let va=()=>{},courant='outillage';
+let va=()=>{},courant='';
 function demarre(T){
 let rd;try{rd=new T.WebGLRenderer({canvas:can,antialias:true,alpha:true})}catch(e){ouv.classList.add('sans3d')}
 if(!rd)return;
@@ -44,8 +45,8 @@ const pil=new T.Group();sc.add(pil);const nb=[8,9,8,10,4],piles=[];{const s=new 
 /* version trait : faces couleur du fond, arêtes blanches */
 const plein=new T.MeshBasicMaterial({color:FOND,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,toneMapped:false}),trait=new T.LineBasicMaterial({color:0xffffff,toneMapped:false}),aretes=[];
 pt.traverse(o=>{if(o.isMesh){o.userData.m=o.material;const l=new T.LineSegments(new T.EdgesGeometry(o.geometry,28),trait);l.visible=false;o.userData.l=l;aretes.push([o,l])}});aretes.forEach(([o,l])=>o.add(l));
-const E={outillage:{e:0,rz:0,az:.62,el:.5,y:34,z:1},plans:{e:0,rz:0,az:0,el:1.5707,y:30,z:.78},tableau:{e:0,rz:0,az:.42,el:.36,y:56,z:1.12},fai:{e:0,rz:0,az:.7,el:.62,y:44,z:.8},qualite:{e:1,rz:-1.02,az:.42,el:.2,y:60,z:1.42}};
-let ici='outillage',cur={...E.qualite},k=0,az=0,el=0,W=0,H=0,tel=false,sf=1;
+const E={neutre:{e:0,rz:0,az:.62,el:.5,y:44,z:.82},outillage:{e:0,rz:0,az:.62,el:.5,y:34,z:1},plans:{e:0,rz:0,az:0,el:1.5707,y:30,z:.78},tableau:{e:0,rz:0,az:.42,el:.36,y:56,z:1.12},fai:{e:0,rz:0,az:.7,el:.62,y:44,z:.8},qualite:{e:1,rz:-1.02,az:.42,el:.2,y:60,z:1.42}};
+let ici='neutre',cur={...E.qualite},k=0,az=0,el=0,W=0,H=0,tel=false,sf=1;
 const V=(x,y,z,p)=>{const v=new T.Vector3(x,y,z);(p||pt).localToWorld(v);v.project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H]};
 const F=n=>n.toFixed(1);
 function reperes(){let s='';const a=Math.max(0,Math.min(1,(k-.7)/.3));if(a>0){
@@ -60,7 +61,7 @@ function rend(){
   for(const n in parts)parts[n].position.y=base[n]+ecart[n]*cur.e;
   pt.rotation.z=cur.rz;pt.position.set(-cur.e*(tel?8:30),cur.e*62,0);sol.position.y=(ici==='outillage'?-17:-.5)-100*cur.e;
   let tr=0,ec=1;sf=1;if(tel){const o=ouv.getBoundingClientRect().top,a=document.querySelector('.tx').getBoundingClientRect().bottom-o,b=document.querySelector('.ch').getBoundingClientRect().top-o;tr=h/2-(a+b)/2+(ici==='fai'?6:ici==='plans'?12:0);sf=Math.min(1,Math.max(.6,(b-a)/240));ec=h/780*240/Math.min(Math.max(120,b-a),w>600?520:300)}
-  const D=(tel?1840*ec*cur.z*({outillage:1.2,fai:1.2,plans:1.24,tableau:1.05}[ici]||.95):960*cur.z*Math.max(1,1.45/(w/h))),a=cur.az+az,b=Math.min(1.5707,Math.max(.08,cur.el+el));
+  const D=(tel?1840*ec*cur.z*({neutre:1.2,outillage:1.2,fai:1.2,plans:1.24,tableau:1.05}[ici]||.95):960*cur.z*Math.max(1,1.45/(w/h))),a=cur.az+az,b=Math.min(1.5707,Math.max(.08,cur.el+el));
   cam.up.set(0,b>1.5?0:1,b>1.5?-1:0);cam.position.set(Math.sin(a)*Math.cos(b)*D,cur.y+Math.sin(b)*D,Math.cos(a)*Math.cos(b)*D);cam.lookAt(0,cur.y,0);cam.aspect=w/h;
   cam.setViewOffset(w,h,tel?0:-w*.2,tel?tr:h*.03,w,h);cam.updateProjectionMatrix();sc.updateMatrixWorld(true);cam.updateMatrixWorld(true);
   rd.render(sc,cam);reperes()}
@@ -80,18 +81,22 @@ va=(n,dur=1300)=>{const dep={...cur,az:cur.az+az,el:cur.el+el},but=E[n];az=el=0;
   if(calme){pas(1);return}let t0;const f=t=>{t0??=t;const u=Math.min(1,(t-t0)/dur);pas(u);if(u<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};
 let g;can.addEventListener('pointerdown',e=>{g=[e.clientX,e.clientY,az,el];can.setPointerCapture(e.pointerId)});can.addEventListener('pointermove',e=>{if(!g)return;az=g[2]-(e.clientX-g[0])*.008;if(e.pointerType==='mouse')el=g[3]+(e.clientY-g[1])*.006;veut()});['pointerup','pointercancel'].forEach(n=>can.addEventListener(n,()=>g=null));
 new ResizeObserver(veut).observe(can);
-va(courant,2200);
+va(courant||'neutre',2200);
 }
 const B='entreprises/',detail={outillage:B+'conception-outillages/',plans:B+'mise-en-plan-tolerie-mecano-soudure/',tableau:B+'tableaux-de-bord-power-bi/',fai:B+'dossier-premier-article-en-9102/',qualite:B+'appui-qualite-8d-amdec/'};
 const bouton={outillage:'Envoyer une photo',plans:'Envoyer une photo',tableau:'Envoyer un fichier',fai:'Envoyer un plan',qualite:'Décrire le problème'};
-const cta=document.querySelector('.tx .cta'),prix=document.getElementById('prix'),plus=document.getElementById('plus');
+const suffit={outillage:'Une photo suffit.',plans:'Une photo suffit.',tableau:'Un fichier suffit.',fai:'Le plan suffit.',qualite:'La réclamation suffit.'};
+const ctas=[...document.querySelectorAll('a.cta')],prix=document.getElementById('prix'),plus=document.getElementById('plus'),fin=document.getElementById('fin-t'),repos=[mot.textContent,ctas[0].textContent,fin.textContent];
+/* n vide : rien n'est choisi, la pièce est seule et les boutons restent généraux */
 function choix(n){
-  courant=n;
+  courant=n;const m=mots[n];
   bts.forEach(b=>b.setAttribute('aria-pressed',b.value===n));
-  mot.textContent=mots[n][0];prix.textContent=mots[n][1];
-  plus.hidden=!detail[n];if(detail[n])plus.href=detail[n];
-  cta.textContent=bouton[n];cta.href=B+'devis/?sujet='+sujet[n];va(n)}
-bts.forEach(b=>b.addEventListener('click',()=>choix(b.value)));choix(courant);
+  mot.textContent=m?m[0]:repos[0];prix.textContent=m?m[1]:'';
+  plus.hidden=!m;if(m)plus.href=detail[n];
+  ctas.forEach(c=>{c.textContent=m?bouton[n]:repos[1];c.href=B+'devis/'+(m?'?sujet='+sujet[n]:'')});
+  fin.textContent=m?suffit[n]:repos[2];va(n||'neutre')}
+bts.forEach(b=>b.addEventListener('click',()=>choix(courant===b.value?'':b.value)));
+{const h=location.hash.slice(1);choix(mots[h]?h:'')}
 import('./vendor/three.module.min.js').then(demarre).catch(()=>ouv.classList.add('sans3d'));
 /* téléphone : le bouton reste à portée entre l'ouverture et la fin de page */
 const colle=document.querySelector('.colle'),vus=new Map(),oeil=new IntersectionObserver(l=>{l.forEach(x=>vus.set(x.target,x.isIntersecting));colle.classList.toggle('on',![...vus.values()].some(Boolean))});

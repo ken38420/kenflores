@@ -22,7 +22,7 @@ Aucun outil de build : GitHub Pages sert les fichiers tels quels.
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | Accueil : le slogan, une pièce 3D montrée de cinq façons (une par offre), les cinq offres avec leur prix de départ, les trois étapes |
+| `index.html` | Accueil : le slogan, une pièce 3D, les cinq offres rangées en trois services (bureau d'études, production, qualité) avec leur prix de départ, les trois étapes. Aucune offre n'est affichée d'office : la pièce et les boutons suivent celle que le visiteur choisit. Une adresse peut en choisir une d'avance : `/#outillage`, `/#plans`, `/#tableau`, `/#fai`, `/#qualite` |
 | `entreprises/` | Une page par offre, calculateur de pliage, réalisations, études de cas, demande de devis, mentions légales. Les adresses n'ont pas changé : les liens déjà envoyés restent valables |
 | `entreprises/index.html` | Simple renvoi vers l'accueil (l'ancien accueil était à cette adresse) |
 | `assets/css/accueil.css`, `assets/js/accueil.js` | Accueil : styles, pièce 3D ([Three.js](https://threejs.org) r170, licence MIT, dans `assets/js/vendor/`) et onglets des offres. Sans WebGL, une image fixe prend la place de la pièce |
@@ -32,6 +32,7 @@ Aucun outil de build : GitHub Pages sert les fichiers tels quels.
 | `assets/fonts/` | Police Sora et sa licence (OFL) |
 | `assets/js/mesure.js` | Mesure de fréquentation, chargée en bas de chaque page (voir plus bas) |
 | `sitemap.xml` | Liste des pages pour les moteurs de recherche, à compléter à chaque nouvelle page |
+| `robots.txt` | Indique `sitemap.xml` aux moteurs de recherche. Ne pas y interdire `archives/` : sa balise `noindex` doit rester lisible |
 | `googleaf6fbc7ef4a65761.html` | Preuve de propriété Google Search Console, à ne pas retirer (comme la balise `google-site-verification` de l'accueil) |
 | `archives/portfolio/` | Ancien portfolio d'étudiant de Ken Flores, archivé : aucun lien du site n'y mène et il n'est pas indexé. Il utilise `assets/css/site.css`, `piece-portfolio.css`, `assets/js/site.js`, `assets/js/orbit.js`, `assets/img/` et `assets/video/` |
 
