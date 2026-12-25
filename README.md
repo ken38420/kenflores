@@ -1,8 +1,8 @@
 # Ken Flores, portfolio d'ingénieur
 
-**Site : [ken38420.github.io/kenflores](https://ken38420.github.io/kenflores/)**
+**Site : [enodeo.fr](https://enodeo.fr/)**
 
-**Entreprises : [KBE, bureau d’études mécanique indépendant](https://ken38420.github.io/kenflores/entreprises/)** : [conception d’outillages](https://ken38420.github.io/kenflores/entreprises/conception-outillages/), [mises en plan de tôlerie et de mécano-soudure](https://ken38420.github.io/kenflores/entreprises/mise-en-plan-tolerie-mecano-soudure/), [tableaux de bord Power BI](https://ken38420.github.io/kenflores/entreprises/tableaux-de-bord-power-bi/), [dossiers premier article EN 9102](https://ken38420.github.io/kenflores/entreprises/dossier-premier-article-en-9102/).
+**Entreprises : [KBE, bureau d’études mécanique indépendant](https://enodeo.fr/entreprises/)** : [conception d’outillages](https://enodeo.fr/entreprises/conception-outillages/), [mises en plan de tôlerie et de mécano-soudure](https://enodeo.fr/entreprises/mise-en-plan-tolerie-mecano-soudure/), [tableaux de bord Power BI](https://enodeo.fr/entreprises/tableaux-de-bord-power-bi/), [dossiers premier article EN 9102](https://enodeo.fr/entreprises/dossier-premier-article-en-9102/).
 
 Étudiant-ingénieur Arts et Métiers à l'ECAM LaSalle Lyon (promotion 2027) : conception mécanique, qualité et industrie du futur, avec un semestre d'ingénierie aérospatiale au Politecnico di Milano. Stage de fin d'études en qualité industrielle en 2027.
 
