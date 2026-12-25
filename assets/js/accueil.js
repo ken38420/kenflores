@@ -1,4 +1,4 @@
-/* Accueil « Entreprises » : une même pièce, cinq états (bridée, dessinée, comptée, repérée, démontée).
+/* Accueil du site : une même pièce, cinq états (bridée, dessinée, comptée, repérée, démontée).
    Three.js est chargé à part ; sans WebGL, une image fixe prend la place de la pièce. */
 {
 const can=document.getElementById('piece'),ouv=can.parentNode,rep=document.querySelector('.rep'),FOND=0x1D3BEA;
@@ -82,7 +82,7 @@ let g;can.addEventListener('pointerdown',e=>{g=[e.clientX,e.clientY,az,el];can.s
 new ResizeObserver(veut).observe(can);
 va(courant,2200);
 }
-const detail={outillage:'conception-outillages/',plans:'mise-en-plan-tolerie-mecano-soudure/',tableau:'tableaux-de-bord-power-bi/',fai:'dossier-premier-article-en-9102/',qualite:'appui-qualite-8d-amdec/'};
+const B='entreprises/',detail={outillage:B+'conception-outillages/',plans:B+'mise-en-plan-tolerie-mecano-soudure/',tableau:B+'tableaux-de-bord-power-bi/',fai:B+'dossier-premier-article-en-9102/',qualite:B+'appui-qualite-8d-amdec/'};
 const bouton={outillage:'Envoyer une photo',plans:'Envoyer une photo',tableau:'Envoyer un fichier',fai:'Envoyer un plan',qualite:'Décrire le problème'};
 const cta=document.querySelector('.tx .cta'),prix=document.getElementById('prix'),plus=document.getElementById('plus');
 function choix(n){
@@ -90,7 +90,7 @@ function choix(n){
   bts.forEach(b=>b.setAttribute('aria-pressed',b.value===n));
   mot.textContent=mots[n][0];prix.textContent=mots[n][1];
   plus.hidden=!detail[n];if(detail[n])plus.href=detail[n];
-  cta.textContent=bouton[n];cta.href='devis/?sujet='+sujet[n];va(n)}
+  cta.textContent=bouton[n];cta.href=B+'devis/?sujet='+sujet[n];va(n)}
 bts.forEach(b=>b.addEventListener('click',()=>choix(b.value)));choix(courant);
 import('./vendor/three.module.min.js').then(demarre).catch(()=>ouv.classList.add('sans3d'));
 /* téléphone : le bouton reste à portée entre l'ouverture et la fin de page */

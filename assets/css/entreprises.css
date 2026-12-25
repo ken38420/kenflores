@@ -1,4 +1,4 @@
-/* Pages « Entreprises » (KBE) : complète site.css, dont elles reprennent les couleurs et le quadrillage.
+/* Pages intérieures d’Enodeo (dossier entreprises/) : complète site.css, dont elles reprennent les couleurs et le quadrillage.
    La police est servie par le site : aucune requête vers un service tiers depuis ces pages. */
 @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2")}
 html{scroll-behavior:smooth}

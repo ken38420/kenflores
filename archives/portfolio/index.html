@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',function(){if(!document.querySelector('[data-view].on'))document.documentElement.classList.remove('js')})</script>
+<script>
+/* Héros « Orbite » : décidé ici, avant la mise en page, pour que route() voie la bonne hauteur.
+   orbit.js doit se signaler (window.kfOrbitAlive) ; sinon, ou en cas d'échec, kfOrbitFail() remet le héros classique.
+   kfOrbitShift(fn) applique un changement de mise en page en gardant la section Projets à la même place à l'écran. */
+(function(){var d=document.documentElement,Q='screen and (min-height:560px) and (prefers-reduced-motion:no-preference)';
+window.kfOrbitOn=function(){return d.classList.contains('orbit')&&matchMedia(Q).matches};
+window.kfOrbitShift=function(fn){
+  var mark=document.getElementById('projets'),seen=mark&&mark.offsetParent!==null,y0=seen?mark.getBoundingClientRect().top:0;
+  fn();
+  if(seen){if(y0>innerHeight){scrollTo(0,0)}else{var dy=mark.getBoundingClientRect().top-y0;if(Math.abs(dy)>2)scrollBy(0,dy)}}
+};
+window.kfOrbitFail=function(remember){
+  if(!d.classList.contains('orbit'))return;
+  kfOrbitShift(function(){d.classList.remove('orbit','orbit-ready')});
+  if(remember){try{sessionStorage.setItem('kf-orbit-fail','1')}catch(e){}}
+};
+try{
+var force=location.search.indexOf('orbit=force')>-1,failed=false;
+try{failed=!!sessionStorage.getItem('kf-orbit-fail')}catch(e){}
+if(!force&&(failed||matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+var c=document.createElement('canvas'),g=c.getContext('webgl2',force?{}:{failIfMajorPerformanceCaveat:true});
+if(!g)return;var lose=g.getExtension('WEBGL_lose_context');if(lose)lose.loseContext();
+d.classList.add('orbit');
+setTimeout(function(){if(!window.kfOrbitAlive)kfOrbitFail(true)},6000);
+}catch(e){d.classList.remove('orbit')}})();
+</script>
+<title>Ken Flores, étudiant-ingénieur Arts et Métiers</title>
+<meta name="description" content="Ken Flores, étudiant-ingénieur Arts et Métiers à l'ECAM LaSalle Lyon (promotion 2027) : conception mécanique, qualité et industrie du futur, avec un semestre d'ingénierie aérospatiale au Politecnico di Milano.">
+<meta name="author" content="Ken Flores">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Ken Flores, étudiant-ingénieur Arts et Métiers">
+<meta property="og:description" content="Conception mécanique, qualité et industrie du futur. Expleo, Formula Student, AuraFlow, PoliSpace. Stage de fin d'études en qualité industrielle en 2027.">
+<meta property="og:url" content="https://enodeo.fr/archives/portfolio/">
+<meta property="og:image" content="https://enodeo.fr/assets/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://enodeo.fr/archives/portfolio/">
+<meta name="theme-color" content="#1D3BEA">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "@id": "https://enodeo.fr/archives/portfolio/#ken-flores", "name": "Ken Flores", "jobTitle": "Étudiant-ingénieur Arts et Métiers", "alumniOf": [{"@type": "CollegeOrUniversity", "name": "ECAM LaSalle"}, {"@type": "CollegeOrUniversity", "name": "Politecnico di Milano"}], "address": {"@type": "PostalAddress", "addressLocality": "Lyon", "addressCountry": "FR"}, "sameAs": ["https://www.linkedin.com/in/ken-flores-01949a240/", "https://github.com/ken38420"], "url": "https://enodeo.fr/archives/portfolio/", "worksFor": {"@type": "ProfessionalService", "@id": "https://enodeo.fr/#enodeo", "name": "Enodeo", "url": "https://enodeo.fr/"}}
+</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/piece.css">
+<link rel="stylesheet" href="../../assets/css/piece-portfolio.css">
+<script src="../../assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="../../assets/js/orbit.js" onerror="window.kfOrbitFail&&kfOrbitFail(true)"></script>
+</head>
+<body>
+<!--
+  ARCHIVE : ancien portfolio de Ken Flores, retiré de l’accueil le 25/12/2026 quand le site est passé à la marque Enodeo.
+  Plus aucun lien du site n’y mène et les moteurs de recherche ne l’indexent pas (noindex).
+  Organisation de la page : une seule page HTML, découpée en vues (onglets).
+  - Chaque élément portant data-view est une vue ; l'ancre de l'URL choisit celle qui s'affiche
+    (#accueil, #expleo, #milan, #parcours…). Le code est dans assets/js/site.js, les styles dans assets/css/site.css.
+  - Ajouter un projet : copier un <article class="project" … data-view> ci-dessous, lui donner un id unique,
+    ajouter sa tuile dans la section #projets, puis mettre à jour les liens « Projet précédent / suivant » (nav.pager) de ses voisins.
+  - Sans JavaScript, toutes les vues restent visibles les unes sous les autres.
+-->
+<a class="skip" href="#top">Aller au contenu</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#accueil">Ken Flores</a>
+    <nav aria-label="Sections">
+      <a href="#projets" data-nav="projets">Projets</a>
+      <a href="#milan" data-nav="milan">Milan</a>
+      <a href="#parcours" data-nav="parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+      <a href="../../">Enodeo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+  <div id="accueil" data-view data-title="">
+  <div class="orbit" data-orbit>
+  <section class="hero" aria-labelledby="nom">
+    <canvas class="orbit-canvas" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <p class="status"><span class="status-k">Prochaine étape</span><span>En février 2027, je commence mon stage de fin d’études en qualité industrielle, à Fougères. <a class="more" href="#parcours">Voir mon parcours</a></span></p>
+        <div class="id">
+          <!-- Photo : déposer la photo de profil dans assets/img/ken.jpg et remplacer <span>KF</span> par <img src="../../assets/img/ken.jpg" alt="Ken Flores"> -->
+          <div class="avatar"><span aria-hidden="true">KF</span></div>
+          <h1 id="nom" tabindex="-1">Ken Flores</h1>
+        </div>
+        <p class="headline">Conception mécanique, qualité et industrie du futur.</p>
+        <p class="lede">Étudiant-ingénieur Arts et Métiers à l’ECAM LaSalle Lyon, promotion 2027. Je conçois des pièces mécaniques, je vérifie qu’elles tiennent leurs exigences, et je m’intéresse à la façon dont une usine les produit.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#projets">Voir les projets</a>
+          <a class="more" href="../../entreprises/">Vous êtes une entreprise ? Confiez-moi un projet</a>
+          <a class="more" href="#contact">Me contacter</a>
+          <a class="more" href="https://www.linkedin.com/in/ken-flores-01949a240/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <!-- Signature : la vue éclatée de l'habitat GEM-GCR (PoliSpace), copie décorative de celle de la page projet -->
+      <svg class="xview hero-fig" viewBox="0 0 480 680" aria-hidden="true" focusable="false">
+      <g class="part" data-part="abs" style="--dy:0px">
+      <path class="fill" d="M128.0,468.0 L128.0,592.0 A92,27.6 0 0 0 312.0,592.0 L312.0,468.0 A92,27.6 0 0 0 128.0,468.0 Z" />
+      <path class="fill top" fill-rule="evenodd" d="M128.0,468.0 A92,27.6 0 1 0 312.0,468.0 A92,27.6 0 1 0 128.0,468.0 Z M136.0,468.0 A84,25.2 0 1 0 304.0,468.0 A84,25.2 0 1 0 136.0,468.0 Z" />
+      <path class="thin" d="M169.4,490.9 L169.4,614.9 M291.8,485.4 L291.8,609.4" />
+      <g class="leader"><path d="M312.0,523.8 L440,523.8" /><circle cx="454" cy="523.8" r="17" /><text x="454" y="529.8">4</text></g>
+      <g class="leader dim"><path d="M128,598 L128,661.6 M312,598 L312,661.6 M130,653.6 L310,653.6" /><path class="arrow" d="M128,653.6 l9,-3.5 l0,7 Z M312,653.6 l-9,-3.5 l0,7 Z" /><text x="220" y="645.6">Ø 200</text></g>
+      <g class="leader dim"><path d="M122,468 L90,468 M122,592 L90,592 M98,470 L98,590" /><path class="arrow" d="M98,468 l-3.5,9 l7,0 Z M98,592 l-3.5,-9 l7,0 Z" /><text x="88" y="530.0" transform="rotate(-90 88 530.0)">200</text></g>
+      </g>
+      <g class="part" data-part="xps" style="--dy:145px">
+      <path class="fill" d="M110.0,315.0 L110.0,447.0 A110,33.0 0 0 0 330.0,447.0 L330.0,315.0 A110,33.0 0 0 0 110.0,315.0 Z" />
+      <path class="fill top" fill-rule="evenodd" d="M110.0,315.0 A110,33.0 0 1 0 330.0,315.0 A110,33.0 0 1 0 110.0,315.0 Z M125.0,315.0 A95,28.5 0 1 0 315.0,315.0 A95,28.5 0 1 0 125.0,315.0 Z" />
+      <path class="thin" d="M159.5,342.4 L159.5,474.4 M305.8,335.8 L305.8,467.8" />
+      <g class="leader"><path d="M330.0,374.4 L440,374.4" /><circle cx="454" cy="374.4" r="17" /><text x="454" y="380.4">3</text></g>
+      </g>
+      <g class="part" data-part="alu" style="--dy:302px">
+      <path class="fill" d="M102.0,150.0 L102.0,290.0 A118,35.4 0 0 0 338.0,290.0 L338.0,150.0 A118,35.4 0 0 0 102.0,150.0 Z" />
+      <path class="fill top" fill-rule="evenodd" d="M102.0,150.0 A118,35.4 0 1 0 338.0,150.0 A118,35.4 0 1 0 102.0,150.0 Z M108.0,150.0 A112,33.6 0 1 0 332.0,150.0 A112,33.6 0 1 0 108.0,150.0 Z" />
+      <path class="thin" d="M155.1,179.4 L155.1,319.4 M312.0,172.3 L312.0,312.3" />
+      <g class="leader"><path d="M338.0,213.0 L440,213.0" /><circle cx="454" cy="213.0" r="17" /><text x="454" y="219.0">2</text></g>
+      </g>
+      <g class="part" data-part="lid" style="--dy:398px">
+      <path class="fill inner" d="M118.5,82.0 A101.5,30.4 0 1 0 321.5,82.0 A101.5,30.4 0 1 0 118.5,82.0 Z" />
+      <path class="seal inner" d="M107.9,68.0 A112.1,33.6 0 1 0 332.1,68.0 A112.1,33.6 0 1 0 107.9,68.0 Z" />
+      <path class="fill" d="M102.0,40.0 L102.0,54.0 A118,35.4 0 0 0 338.0,54.0 L338.0,40.0 A118,35.4 0 0 0 102.0,40.0 Z" />
+      <path class="fill top" d="M102.0,40.0 A118,35.4 0 1 0 338.0,40.0 A118,35.4 0 1 0 102.0,40.0 Z" />
+      <ellipse class="bolt" cx="326.2" cy="40.0" rx="5" ry="2" />
+      <ellipse class="bolt" cx="295.1" cy="62.5" rx="5" ry="2" />
+      <ellipse class="bolt" cx="220.0" cy="71.9" rx="5" ry="2" />
+      <ellipse class="bolt" cx="144.9" cy="62.5" rx="5" ry="2" />
+      <ellipse class="bolt" cx="113.8" cy="40.0" rx="5" ry="2" />
+      <ellipse class="bolt" cx="144.9" cy="17.5" rx="5" ry="2" />
+      <ellipse class="bolt" cx="220.0" cy="8.1" rx="5" ry="2" />
+      <ellipse class="bolt" cx="295.1" cy="17.5" rx="5" ry="2" />
+      <g class="leader"><path d="M338.0,48.0 L440,48.0" /><circle cx="454" cy="48.0" r="17" /><text x="454" y="54.0">1</text></g>
+      </g>
+      </svg>
+    </div>
+    <p class="orbit-hint" aria-hidden="true">Faites défiler</p>
+  </section>
+  </div>
+
+  <section id="projets" class="projects" aria-labelledby="projets-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="projets-t">Projets</h2>
+        <p class="intro-p">Sept projets en entreprise, en association, à l’école et en indépendant, avec ce que j’ai fait moi-même.</p>
+      </div>
+      <ul class="tiles">
+        <li class="tile"><a href="#expleo"><span class="tile-txt"><span class="tile-t">Quille amortie de télécabine</span><span class="tile-c">Stage chez Expleo pour Sigmacabin, 2025</span><span class="more">Voir le projet</span></span><img class="frame" src="../../assets/img/quille-cabine.jpg" alt="" loading="lazy"></a></li>
+        <li class="tile"><a href="#efst"><span class="tile-txt"><span class="tile-t">Châssis tubulaire paramétré</span><span class="tile-c">Formula Student ECAM, depuis 2024</span><span class="more">Voir le projet</span></span><img src="../../assets/img/efst-chassis.jpg" alt="" loading="lazy"></a></li>
+        <li class="tile"><a href="#auraflow"><span class="tile-txt"><span class="tile-t">Le plein sans sortir de sa voiture</span><span class="tile-c">Projet Léonard AuraFlow, 2026</span><span class="more">Voir le projet</span></span><img src="../../assets/img/auraflow-systeme.jpg" alt="" loading="lazy"></a></li>
+        <li class="tile"><a href="#gem-gcr"><span class="tile-txt"><span class="tile-t">Habitat de ballon stratosphérique</span><span class="tile-c">PoliSpace, Milan, 2026</span><span class="more">Voir le projet</span></span><img class="cover" src="../../assets/img/gem-prototypes-petg.jpg" alt="" loading="lazy"></a></li>
+        <li class="tile"><a href="#mat-rotor"><span class="tile-txt"><span class="tile-t">Mât rotor d’hélicoptère</span><span class="tile-c">Politecnico di Milano, 2026</span><span class="more">Voir le projet</span></span><svg class="sch" viewBox="0 0 760 290" aria-hidden="true" focusable="false"><path class="fl" d="M70,200 C70,150 120,130 180,128 L300,128 C330,128 345,150 345,175 L345,205 C345,225 320,232 290,232 L150,232 C100,232 70,225 70,200 Z"/><path class="fl2" d="M88,192 C92,162 120,146 160,143 L160,192 Z"/><path class="fl" d="M340,162 L520,171 L520,183 L340,200 Z"/><path class="fl" d="M503,172 L524,122 L540,122 L533,178 Z"/><circle class="thin" cx="535" cy="140" r="22"/><path class="ln" d="M120,262 L312,262 M112,262 Q98,262 98,252 M150,232 L145,262 M282,232 L287,262"/><rect class="hl" x="231" y="96" width="12" height="32" rx="2"/><ellipse class="fl" cx="237" cy="95" rx="15" ry="5"/><path class="ln thick" d="M58,90 L416,97"/><circle class="hls dash" cx="237" cy="112" r="22"/><path class="hls" d="M259,108 L569,101"/><clipPath id="clip-heli-tile"><circle cx="650" cy="105" r="80"/></clipPath><circle cx="650" cy="105" r="80" fill="#fff"/><image href="../../assets/img/milan-mat-zoom.jpg" x="570" y="25" width="160" height="160" clip-path="url(#clip-heli-tile)" preserveAspectRatio="xMidYMid slice"/><circle class="hls" cx="650" cy="105" r="80"/><g class="mk"><circle cx="192" cy="116" r="13"/><text x="192" y="121">1</text></g><g class="mk"><circle cx="712" cy="182" r="13"/><text x="712" y="187">2</text></g></svg></a></li>
+        <li class="tile"><a href="#ouvrages-acier"><span class="tile-txt"><span class="tile-t">Trois ouvrages en acier</span><span class="tile-c">Stage de BTS chez un industriel de l’Isère, 2022</span><span class="more">Voir le projet</span></span><img class="cover" src="../../assets/img/brh-installation.jpg" alt="" loading="lazy"></a></li>
+        <li class="tile wide"><a href="#kbe"><span class="tile-txt"><span class="tile-t">KBE, ma micro-entreprise</span><span class="tile-c">Bureau d’études indépendant, depuis 2022</span><span class="more">Voir le projet</span></span><span class="tile-stat"><span class="big">514 h</span><span>facturées à un client industriel</span></span></a></li>
+      </ul>
+    </div>
+      <div class="others-band">
+        <div class="wrap">
+      <h3 class="h2 small">Autres projets d’école</h3>
+      <ul class="others">
+        <li>
+          <div><h4>Outillage pour échelles à crinoline</h4><p class="ctx">Client Framatome, équipe de 5, en cours</p></div>
+          <div><p>Comment monter des charges le long d’une échelle à crinoline ? J’ai esquissé une solution chariot à enrouleur, et je porte la solution baudrier porte-charge, l’une des trois retenues. Présentation finale le 9 décembre 2026.</p></div>
+        </li>
+        <li>
+          <div><h4>Siège motorisé Minotor XL</h4><p class="ctx">Client Benoit Systèmes, 2026</p></div>
+          <div><p>Réduire le bruit et le patinage sous forte charge. En binôme, j’ai travaillé sur le contact entre le galet et le pneu : un galet rainuré fait passer la marge d’adhérence au-dessus de la cible de 1,3. Dossier de conception remis en octobre 2026, gain à confirmer par essai.</p>
+            <div class="cote"><span class="v">0,96 → 1,35</span><span class="d"></span><span class="x">Marge d’adhérence, galet actuel puis galet rainuré.</span></div></div>
+        </li>
+        <li>
+          <div><h4>Simulateur de course réglable</h4><p class="ctx">Racing club de l’ECAM, 2024–2025</p></div>
+          <div><p>Un cockpit réglable à tous les gabarits dans 2000 × 1200 mm, qui tient le couple de 25 N·m du volant. J’ai porté le pédalier : croquis, schéma cinématique, comparaison des solutions, prédimensionnement, choix des matériaux et des procédés, chiffrage.</p>
+            <button class="thumb" type="button" data-src="../../assets/img/simulateur-croquis.jpg" data-cap="Croquis des systèmes de réglage : écran, volant, pédalier"><img src="../../assets/img/simulateur-croquis.jpg" alt="Planche de croquis des systèmes de réglage du simulateur" loading="lazy"></button></div>
+        </li>
+        <li>
+          <div><h4>Lean Development, étude de cas SOPROVI</h4><p class="ctx">Cours de Lean Development, groupe de 4, en cours</p></div>
+          <div><p>Analyse des clients, utilisateurs et distributeurs, et cartographie des processus selon le référentiel APQC : risques, conformité, résilience.</p></div>
+        </li>
+        <li>
+          <div><h4>Tableau de bord d’un atelier d’usinage</h4><p class="ctx">4<sup>e</sup> année</p></div>
+          <div><p>Construction du tableau de bord de suivi d’un atelier sous Power BI.</p></div>
+        </li>
+        <li>
+          <div><h4>The Fresh Connection</h4><p class="ctx">Jeu de simulation supply chain, 4<sup>e</sup> année</p></div>
+          <div><p>Pilotage d’une chaîne logistique simulée, en équipe.</p></div>
+        </li>
+      </ul>
+        </div>
+      </div>
+  </section>
+
+  <section class="sec" id="profil" aria-labelledby="profil-t">
+    <div class="wrap profile">
+      <div>
+        <h2 class="h2" id="profil-t">Qui je suis</h2>
+        <p class="statement">Un parcours construit par le terrain : bac pro, BTS, prépa ATS, puis école d’ingénieurs.</p>
+      </div>
+      <div class="bio">
+        <p>Je suis en dernière année d’école d’ingénieurs généraliste à l’ECAM LaSalle Lyon, dans la formation Arts et Métiers (promotion 2027). J’ai travaillé en bureau d’études chez Expleo sur des cabines de téléphérique, en contrôle qualité chez Stryker, et je mène depuis 2022 ma propre micro-entreprise de conception mécanique.</p>
+        <p>En 2026, j’ai passé un semestre au Politecnico di Milano en ingénierie aérospatiale, et j’y ai rejoint l’association spatiale PoliSpace. Ce qui m’intéresse, c’est le point de rencontre entre trois métiers :</p>
+        <dl class="hats">
+          <div><dt>Concevoir</dt><dd>Modéliser, dimensionner, mettre en plan. Siemens NX et Teamcenter chez Expleo, Fusion 360 pour la Formula Student, SolidWorks et Abaqus en projet.</dd></div>
+          <div><dt>Vérifier</dt><dd>Une exigence ne vaut que si l’on sait la vérifier. Métrologie et plan de contrôle chez Stryker, chaînes de cotes, marges de résistance.</dd></div>
+          <div><dt>Organiser</dt><dd>Produire une pièce de façon efficace. Spécialité Usine du Futur, Lean, supply chain, certification CSCA en préparation.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <section class="sec alt" id="cap" aria-labelledby="cap-t">
+    <div class="wrap aim">
+      <div>
+        <h2 class="h2" id="cap-t">Où je vais</h2>
+        <p class="statement">Partir d’un socle technique solide pour évoluer vers le pilotage d’organisations industrielles, de la conception du produit à la performance des opérations.</p>
+      </div>
+      <dl>
+        <div><dt>Secteurs</dt><dd>Aéronautique et défense, industrie, et fonctions industrielles du luxe.</dd></div>
+        <div><dt>Métiers</dt><dd>Conception mécanique, méthodes et industrialisation, qualité, amélioration continue, supply chain, gestion de projet.</dd></div>
+        <div><dt>À terme</dt><dd>Développer des compétences en management, stratégie et finance pour prendre part aux décisions qui font tourner une usine.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  </div>
+
+      <!-- Expleo -->
+      <article class="project" id="expleo" aria-labelledby="expleo-t" data-view data-title="Quille amortie de télécabine" data-nav="projets">
+        <header class="p-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Fil d’Ariane"><a href="#accueil">Accueil</a><a href="#projets">Projets</a><span aria-current="page">Quille amortie de télécabine</span></nav>
+            <h1 id="expleo-t" tabindex="-1">Reconception d’une quille de télécabine avec silentbloc</h1>
+            <dl class="meta cartouche">
+              <dt>Cadre</dt><dd>Expleo pour Sigmacabin (groupe POMA), Gières</dd>
+              <dt>Rôle</dt><dd>Stagiaire ingénieur bureau d’études</dd>
+              <dt>Période</dt><dd>Juin – septembre 2025</dd>
+            </dl>
+          </div>
+        </header>
+        <div class="wrap">
+          <figure class="sfig xpanel">
+            <svg class="sch" viewBox="0 0 640 360" role="img" aria-labelledby="sch-cabine-t"><title id="sch-cabine-t">Schéma de principe : cabine de télécabine avec sa quille, et vue de détail sur la fixation par serrage, le silentbloc et le jeu de 0,2 mm</title><path class="ln" d="M20,30 L620,22"/><rect class="fl2" x="180" y="17" width="40" height="18" rx="3"/><path class="ln thick" d="M200,35 L200,92"/><rect class="fl" x="110" y="92" width="220" height="170" rx="26"/><path class="fl2" d="M120,96 Q220,74 320,96 Z"/><rect class="fl2" x="128" y="112" width="184" height="66" rx="10"/><path class="thin" d="M220,112 L220,252 M118,244 L322,244"/><path class="tube-o" d="M142,263 L205,302 L235,302 L298,263"/><path class="tube-i" d="M142,263 L205,302 L235,302 L298,263"/><rect class="fl2" x="132" y="254" width="20" height="14" rx="2"/><rect class="fl2" x="288" y="254" width="20" height="14" rx="2"/><circle class="hl" cx="142" cy="263" r="5"/><circle class="hl" cx="298" cy="263" r="5"/><circle class="hls dash" cx="298" cy="263" r="18"/><path class="hls" d="M315,257 L412,222"/><clipPath id="clip-cabine"><circle cx="510" cy="200" r="99"/></clipPath><circle cx="510" cy="200" r="100" class="bub"/><g clip-path="url(#clip-cabine)"><rect class="fl2" x="405" y="130" width="210" height="28"/><path class="thin" d="M405,158 l14,-28 M421,158 l14,-28 M437,158 l14,-28 M453,158 l14,-28 M469,158 l14,-28 M485,158 l14,-28 M501,158 l14,-28 M517,158 l14,-28 M533,158 l14,-28 M549,158 l14,-28 M565,158 l14,-28 M581,158 l14,-28 M597,158 l14,-28 M613,158 l14,-28 "/><path class="tube-o big" d="M510,236 L425,305"/><path class="tube-i big" d="M510,236 L425,305"/><rect class="fl" x="455" y="158" width="110" height="16"/><path class="ln thick" d="M472,122 L472,182 M548,122 L548,182"/><rect class="fl" x="478" y="174" width="10" height="78"/><rect class="fl" x="534" y="174" width="10" height="78"/><circle class="hl" cx="510" cy="236" r="20"/><circle cx="510" cy="236" r="6" class="dot"/><path class="thin" d="M530,244 L530,272 M534,252 L534,272 M512,266 L528,266 M552,266 L536,266"/><path class="arrow" d="M530.0,266.0 L523.0,269.1 L523.0,262.9 Z"/><path class="arrow" d="M534.0,266.0 L541.0,262.9 L541.0,269.1 Z"/><text class="t" x="552" y="271">0,2</text></g><circle class="hls" cx="510" cy="200" r="100"/><g class="mk"><circle cx="220" cy="326" r="13"/><text x="220" y="331">1</text></g><g class="mk"><circle cx="456" cy="214" r="13"/><text x="456" y="219">2</text></g><g class="mk"><circle cx="588" cy="186" r="13"/><text x="588" y="191">3</text></g><g class="mk"><circle cx="592" cy="248" r="13"/><text x="592" y="253">4</text></g></svg>
+            <ol class="legend"><li><b>1</b><span>Quille : tube principal en inox 304L, le reste en S355J0</span></li><li><b>2</b><span>Silentbloc déjà en service, réutilisé</span></li><li><b>3</b><span>Fixation par serrage : la cabine, déjà installée, ne pouvait pas être percée</span></li><li><b>4</b><span>Jeu fonctionnel minimal de 0,2 mm, validé par la chaîne de cotes</span></li></ol>
+            <figcaption class="xcap"><p>Schéma de principe, jeu agrandi pour la lisibilité. Les modèles réels sont dans la galerie.</p></figcaption>
+          </figure>
+          <div class="gal" data-gal>
+            <figure class="w6"><button type="button"><img class="cover" src="../../assets/img/quille-dessous.jpg" alt="Quille montée sous le plancher de la cabine" loading="lazy"></button><figcaption>Quille sous le plancher</figcaption></figure>
+            <figure><button type="button"><img class="cover" src="../../assets/img/quille-3d.jpg" alt="Fixation de la quille et silentbloc en 3D" loading="lazy"></button><figcaption>Fixation et silentbloc</figcaption></figure>
+            <figure><button type="button"><img class="cover" src="../../assets/img/quille-renfort.jpg" alt="Renfort serré sur la structure existante" loading="lazy"></button><figcaption>Fixation par serrage</figcaption></figure>
+            <figure><button type="button"><img class="cover" src="../../assets/img/quille-coupe.jpg" alt="Coupe de l'axe et des brides" loading="lazy"></button><figcaption>Coupe de l’axe</figcaption></figure>
+            <figure><button type="button"><img src="../../assets/img/quille-cabine.jpg" alt="Cabine complète avec la quille" loading="lazy"></button><figcaption>Cabine complète</figcaption></figure>
+          </div>
+          <div class="p-text">
+            <p>La quille est la pièce fixée sous la cabine : elle rigidifie l’ensemble et encaisse le choc à l’entrée en gare. L’existant montrait des limites en flexion et en absorption ; le client voulait un amortissement par silentbloc.</p>
+            <h2>Démarche</h2>
+            <ul>
+              <li>Besoin flou au départ : j’ai posé les questions d’encombrement, de fixation et de fonction pour cadrer la demande.</li>
+              <li><b>Trois géométries</b> proposées, deux retenues car elles réutilisent un silentbloc déjà en service, puis affinées en revue de conception avec le client.</li>
+              <li>Équerre renforcée, puis fixation par serrage : la cabine, déjà installée, ne pouvait pas être percée.</li>
+              <li>Tube principal en inox 304L (soudable, économique), le reste en S355J0 (tenue au froid).</li>
+            </ul>
+            <ul class="cotes">
+              <li class="cote"><span class="v">0,2 mm</span><span class="d"></span><span class="x">Jeu fonctionnel minimal validé par la chaîne de cotes.</span></li>
+              <li class="cote"><span class="v">3 → 2</span><span class="d"></span><span class="x">Géométries proposées, puis retenues après revue client.</span></li>
+            </ul>
+            <h2>En parallèle</h2>
+            <p>Assemblage virtuel complet d’une cabine (projet Du Jas) sous NX à partir du document de configuration : contrôle des jeux, des interférences et des références, anomalies de nomenclature remontées avant validation.</p>
+            <ul class="tools"><li>Siemens NX</li><li>Teamcenter</li><li>SAP</li><li>Chaîne de cotes</li><li>Revue de conception</li></ul>
+          </div>
+        </div>
+        <nav class="pager wrap" aria-label="Autres projets">
+          <a class="pg prev" href="#kbe"><span>Projet précédent</span><b>KBE, ma micro-entreprise</b></a>
+          <a class="pg all" href="#projets"><span>Retour</span><b>Tous les projets</b></a>
+          <a class="pg next" href="#efst"><span>Projet suivant</span><b>Châssis tubulaire paramétré</b></a>
+        </nav>
+      </article>
+
+      <!-- EFST -->
+      <article class="project" id="efst" aria-labelledby="efst-t" data-view data-title="Châssis tubulaire paramétré" data-nav="projets">
+        <header class="p-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Fil d’Ariane"><a href="#accueil">Accueil</a><a href="#projets">Projets</a><span aria-current="page">Châssis tubulaire paramétré</span></nav>
+            <h1 id="efst-t" tabindex="-1">Un châssis de Formula Student entièrement paramétré</h1>
+            <dl class="meta cartouche">
+              <dt>Cadre</dt><dd>ECAM Formula Student Team, Lyon</dd>
+              <dt>Rôle</dt><dd>Ingénieur conception châssis</dd>
+              <dt>Période</dt><dd>Depuis 2024</dd>
+            </dl>
+          </div>
+        </header>
+        <div class="wrap">
+          <figure class="sfig xpanel">
+            <svg class="sch" viewBox="0 0 640 320" role="img" aria-labelledby="sch-chassis-t"><title id="sch-chassis-t">Schéma de principe : châssis tubulaire vu de côté, avec arceaux, structure d'impact latéral, gabarit pilote et garde au sol de 150 mm</title><circle class="thin dash" cx="160" cy="243" r="42"/><circle class="thin dash" cx="505" cy="243" r="42"/><path class="ln" d="M80,232 L230,240"/><path class="ln" d="M230,240 L400,238"/><path class="ln" d="M400,238 L570,226"/><path class="ln" d="M88,188 L240,128"/><path class="ln" d="M80,232 L88,188"/><path class="ln" d="M570,226 L560,170"/><path class="ln" d="M412,78 L540,150"/><path class="ln" d="M540,150 L570,226"/><path class="ln" d="M400,238 L560,170"/><path class="ln" d="M88,188 L230,240"/><path class="ln" d="M240,128 L404,150"/><path class="ln" d="M404,150 L560,170"/><path class="ln side" d="M232,190 L402,192"/><path class="ln hoop" d="M230,240 L240,128"/><path class="ln hoop" d="M400,238 L412,78"/><path class="hls dash" d="M200,149 L470,48"/><circle class="fl2" cx="330" cy="125" r="16"/><path class="thin" d="M326,141 L320,205 L250,214 L200,224"/><path class="ln" d="M20,285 L620,285"/><path class="thin" d="M28,285 l-8,10 M42,285 l-8,10 M56,285 l-8,10 M70,285 l-8,10 M84,285 l-8,10 M98,285 l-8,10 M112,285 l-8,10 M126,285 l-8,10 M140,285 l-8,10 M154,285 l-8,10 M168,285 l-8,10 M182,285 l-8,10 M196,285 l-8,10 M210,285 l-8,10 M224,285 l-8,10 M238,285 l-8,10 M252,285 l-8,10 M266,285 l-8,10 M280,285 l-8,10 M294,285 l-8,10 M308,285 l-8,10 M322,285 l-8,10 M336,285 l-8,10 M350,285 l-8,10 M364,285 l-8,10 M378,285 l-8,10 M392,285 l-8,10 M406,285 l-8,10 M420,285 l-8,10 M434,285 l-8,10 M448,285 l-8,10 M462,285 l-8,10 M476,285 l-8,10 M490,285 l-8,10 M504,285 l-8,10 M518,285 l-8,10 M532,285 l-8,10 M546,285 l-8,10 M560,285 l-8,10 M574,285 l-8,10 M588,285 l-8,10 M602,285 l-8,10 M616,285 l-8,10 "/><path class="thin" d="M78,232 L44,232 M58,236 L58,281"/><path class="arrow" d="M58.0,232.0 L61.1,239.0 L54.9,239.0 Z"/><path class="arrow" d="M58.0,285.0 L54.9,278.0 L61.1,278.0 Z"/><text class="t" x="48" y="262" text-anchor="end">150</text><g class="mk"><circle cx="216" cy="112" r="13"/><text x="216" y="117">1</text></g><g class="mk"><circle cx="432" cy="62" r="13"/><text x="432" y="67">2</text></g><g class="mk"><circle cx="360" cy="176" r="13"/><text x="360" y="181">3</text></g><g class="mk"><circle cx="24" cy="210" r="13"/><text x="24" y="215">4</text></g><g class="mk"><circle cx="296" cy="112" r="13"/><text x="296" y="117">5</text></g></svg>
+            <ol class="legend"><li><b>1</b><span>Arceau avant, tube Ø 25 × 2,5</span></li><li><b>2</b><span>Arceau principal, tube Ø 25 × 2,5</span></li><li><b>3</b><span>Structure d’impact latéral, tube Ø 20</span></li><li><b>4</b><span>Garde au sol du nez : 150 mm, pour 30 mm minimum</span></li><li><b>5</b><span>Le casque du pilote reste sous la ligne qui relie les deux arceaux</span></li></ol>
+            <figcaption class="xcap"><p>Schéma de principe. Dans le modèle réel, chacun de ces points est piloté par un paramètre nommé.</p></figcaption>
+          </figure>
+          <div class="gal" data-gal>
+            <figure class="w6"><button type="button"><img class="cover" src="../../assets/img/efst-voiture.jpg" alt="Maquette numérique du véhicule complet" loading="lazy"></button><figcaption>Le châssis dans la maquette complète</figcaption></figure>
+            <figure><button type="button"><img class="cover" src="../../assets/img/efst-fabrication.jpg" alt="Châssis tubulaire en cours de fabrication en atelier" loading="lazy"></button><figcaption>Le châssis en fabrication</figcaption></figure>
+            <figure><button type="button"><img src="../../assets/img/efst-parametres.jpg" alt="Tableau des paramètres Fusion 360" loading="lazy"></button><figcaption>Table des paramètres</figcaption></figure>
+            <figure class="w4"><button type="button"><img src="../../assets/img/efst-annote.jpg" alt="Schéma annoté des éléments du châssis" loading="lazy"></button><figcaption>Arceaux, impact latéral, bulkhead</figcaption></figure>
+            <figure class="w2"><button type="button"><img class="cover" src="../../assets/img/efst-atelier.jpg" alt="La voiture en atelier" loading="lazy"></button><figcaption>La voiture en atelier</figcaption></figure>
+          </div>
+          <div class="p-text">
+            <p>Le châssis doit suivre les choix des autres pôles, qui fixent les points durs : liaisons au sol, moteur, pilote. J’ai construit l’esquisse filaire dans Fusion 360 autour de paramètres nommés : quand un point dur bouge, tout le châssis suit sans être remodélisé.</p>
+            <ul>
+              <li>Arceaux, nez, garde au sol, largeurs et sections de tubes pilotés par paramètres, vérifiés contre le règlement Formula Student.</li>
+              <li>Calculs de masse, de centrage, d’inerties et de centre de gravité.</li>
+              <li>Guide de paramétrage rédigé pour transmettre la méthode à l’équipe.</li>
+              <li>Recherche des partenaires de fabrication : consultation, devis, relances et suivi du budget.</li>
+            </ul>
+            <ul class="cotes">
+              <li class="cote"><span class="v">150 mm</span><span class="d"></span><span class="x">Garde au sol du nez, pour 30 mm minimum au règlement.</span></li>
+              <li class="cote"><span class="v">Ø 25 × 2,5</span><span class="d"></span><span class="x">Tubes des arceaux (mm) ; Ø 20 pour la structure d’impact latéral.</span></li>
+              <li class="cote"><span class="v">40°</span><span class="d"></span><span class="x">Angle du gabarit « Percy », l’enveloppe du pilote.</span></li>
+            </ul>
+            <ul class="tools"><li>Fusion 360</li><li>Conception paramétrique</li><li>Règlement FS</li><li>Achats</li></ul>
+          </div>
+        </div>
+        <nav class="pager wrap" aria-label="Autres projets">
+          <a class="pg prev" href="#expleo"><span>Projet précédent</span><b>Quille amortie de télécabine</b></a>
+          <a class="pg all" href="#projets"><span>Retour</span><b>Tous les projets</b></a>
+          <a class="pg next" href="#auraflow"><span>Projet suivant</span><b>Le plein sans sortir de sa voiture</b></a>
+        </nav>
+      </article>
+
+      <!-- AuraFlow -->
+      <article class="project" id="auraflow" aria-labelledby="aura-t" data-view data-title="Le plein sans sortir de sa voiture" data-nav="projets">
+        <header class="p-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Fil d’Ariane"><a href="#accueil">Accueil</a><a href="#projets">Projets</a><span aria-current="page">Le plein sans sortir de sa voiture</span></nav>
+            <h1 id="aura-t" tabindex="-1">AuraFlow : faire le plein sans sortir de sa voiture</h1>
+            <dl class="meta cartouche">
+              <dt>Cadre</dt><dd>Projet Léonard, ECAM</dd>
+              <dt>Rôle</dt><dd>Responsable commercial</dd>
+              <dt>Période</dt><dd>5 – 23 janvier 2026</dd>
+            </dl>
+          </div>
+        </header>
+        <div class="wrap">
+          <figure class="sfig xpanel">
+            <svg class="sch" viewBox="0 0 640 330" role="img" aria-labelledby="sch-aura-t"><title id="sch-aura-t">Schéma de principe : robot cartésien fixé au plafond de la station, caméra de lecture de plaque et véhicule en place</title><path class="ln" d="M20,30 L620,30"/><path class="thin" d="M28,30 l-8,-10 M42,30 l-8,-10 M56,30 l-8,-10 M70,30 l-8,-10 M84,30 l-8,-10 M98,30 l-8,-10 M112,30 l-8,-10 M126,30 l-8,-10 M140,30 l-8,-10 M154,30 l-8,-10 M168,30 l-8,-10 M182,30 l-8,-10 M196,30 l-8,-10 M210,30 l-8,-10 M224,30 l-8,-10 M238,30 l-8,-10 M252,30 l-8,-10 M266,30 l-8,-10 M280,30 l-8,-10 M294,30 l-8,-10 M308,30 l-8,-10 M322,30 l-8,-10 M336,30 l-8,-10 M350,30 l-8,-10 M364,30 l-8,-10 M378,30 l-8,-10 M392,30 l-8,-10 M406,30 l-8,-10 M420,30 l-8,-10 M434,30 l-8,-10 M448,30 l-8,-10 M462,30 l-8,-10 M476,30 l-8,-10 M490,30 l-8,-10 M504,30 l-8,-10 M518,30 l-8,-10 M532,30 l-8,-10 M546,30 l-8,-10 M560,30 l-8,-10 M574,30 l-8,-10 M588,30 l-8,-10 M602,30 l-8,-10 M616,30 l-8,-10 "/><rect class="fl2" x="60" y="34" width="520" height="12" rx="2"/><path class="fl" d="M150,290 L150,250 C152,236 170,228 200,226 L250,222 C270,196 300,186 340,186 L400,186 C430,186 455,204 470,222 L505,228 C518,232 522,244 522,256 L522,290 Z"/><path class="fl2" d="M262,222 C278,202 300,194 330,194 L330,222 Z M340,194 L392,194 C412,194 428,206 440,222 L340,222 Z"/><circle class="fl" cx="210" cy="290" r="24"/><circle class="fl" cx="460" cy="290" r="24"/><rect class="hl" x="414" y="232" width="14" height="13" rx="2"/><rect class="fl" x="440" y="46" width="44" height="20" rx="3"/><rect class="fl" x="455" y="66" width="14" height="162"/><rect class="hl" x="428" y="224" width="34" height="9" rx="2"/><path class="ln" d="M428,228 L420,236"/><path class="ln thick" d="M44,300 L44,126"/><rect class="fl" x="36" y="108" width="36" height="18" rx="3"/><path class="hls dash" d="M72,117 L150,258 M72,123 L150,282"/><path class="fl2" d="M176,300 L188,286 L194,300 Z M226,300 L232,286 L244,300 Z"/><path class="ln" d="M20,300 L620,300"/><path class="thin" d="M28,300 l-8,10 M42,300 l-8,10 M56,300 l-8,10 M70,300 l-8,10 M84,300 l-8,10 M98,300 l-8,10 M112,300 l-8,10 M126,300 l-8,10 M140,300 l-8,10 M154,300 l-8,10 M168,300 l-8,10 M182,300 l-8,10 M196,300 l-8,10 M210,300 l-8,10 M224,300 l-8,10 M238,300 l-8,10 M252,300 l-8,10 M266,300 l-8,10 M280,300 l-8,10 M294,300 l-8,10 M308,300 l-8,10 M322,300 l-8,10 M336,300 l-8,10 M350,300 l-8,10 M364,300 l-8,10 M378,300 l-8,10 M392,300 l-8,10 M406,300 l-8,10 M420,300 l-8,10 M434,300 l-8,10 M448,300 l-8,10 M462,300 l-8,10 M476,300 l-8,10 M490,300 l-8,10 M504,300 l-8,10 M518,300 l-8,10 M532,300 l-8,10 M546,300 l-8,10 M560,300 l-8,10 M574,300 l-8,10 M588,300 l-8,10 M602,300 l-8,10 M616,300 l-8,10 "/><path class="thin" d="M584,170 L620,170 M584,170 L584,134 M584,170 L566,188"/><path class="arrow" d="M620.0,170.0 L613.0,173.2 L613.0,166.8 Z"/><path class="arrow" d="M584.0,134.0 L587.1,141.0 L580.9,141.0 Z"/><path class="arrow" d="M566.0,188.0 L568.7,180.8 L573.2,185.3 Z"/><text class="t" x="624" y="186">X</text><text class="t" x="592" y="134">Z</text><text class="t" x="552" y="204">Y</text><g class="mk"><circle cx="110" cy="66" r="13"/><text x="110" y="71">1</text></g><g class="mk"><circle cx="492" cy="142" r="13"/><text x="492" y="147">2</text></g><g class="mk"><circle cx="470" cy="254" r="13"/><text x="470" y="259">3</text></g><g class="mk"><circle cx="398" cy="262" r="13"/><text x="398" y="267">4</text></g><g class="mk"><circle cx="54" cy="90" r="13"/><text x="54" y="95">5</text></g><g class="mk"><circle cx="210" cy="324" r="13"/><text x="210" y="329">6</text></g></svg>
+            <ol class="legend"><li><b>1</b><span>Rail X fixé au plafond de la station</span></li><li><b>2</b><span>Axe vertical Z ; l’axe Y amène la pince vers le véhicule</span></li><li><b>3</b><span>Pince qui manipule le pistolet standard</span></li><li><b>4</b><span>Trappe à carburant</span></li><li><b>5</b><span>Caméra de lecture de plaque : identifie le véhicule et la position de sa trappe</span></li><li><b>6</b><span>Butées de positionnement au sol</span></li></ol>
+            <figcaption class="xcap"><p>Schéma de principe du système imaginé par l’équipe.</p></figcaption>
+          </figure>
+          <div class="gal" data-gal>
+            <figure class="film">
+              <video src="../../assets/video/auraflow-robot.mp4" poster="../../assets/video/auraflow-robot-poster.jpg" muted loop playsinline preload="metadata" width="780" height="570" aria-label="Animation du robot cartésien AuraFlow qui ouvre la trappe et insère le pistolet"></video>
+              <button class="pp" type="button" aria-pressed="false">Lire l’animation</button>
+            </figure>
+            <figure><button type="button"><img src="../../assets/img/auraflow-trappe.jpg" alt="Pince du robot ouvrant la trappe à carburant" loading="lazy"></button><figcaption>Pince qui ouvre la trappe</figcaption></figure>
+            <figure><button type="button"><img src="../../assets/img/auraflow-contraintes.jpg" alt="Simulation des contraintes sur l'équerre du bâti" loading="lazy"></button><figcaption>Contraintes sur l’équerre du bâti</figcaption></figure>
+            <figure class="w4"><button type="button"><img src="../../assets/img/auraflow-architecture.jpg" alt="Architecture du système : identification, positionnement, robot et supervision" loading="lazy"></button><figcaption>Architecture du système</figcaption></figure>
+            <figure class="w2"><button type="button"><img class="cover" src="../../assets/img/auraflow-application.jpg" alt="Maquette de l'application de paiement AuraFlow" loading="lazy"></button><figcaption>L’application</figcaption></figure>
+          </div>
+          <div class="p-text">
+            <p>Trois semaines à dix pour monter une start-up fictive de A à Z. Le besoin : faire le plein reste pénible, voire impossible, pour les personnes à mobilité réduite.</p>
+            <p>La solution retenue : un robot cartésien XYZ fixé au plafond de la station manipule le pistolet standard. Une caméra de lecture de plaque identifie le véhicule et la position de sa trappe ; le paiement passe par une application.</p>
+            <h2>Ce que j’ai fait</h2>
+            <ul>
+              <li>Cahier des charges marketing et analyse technique du produit.</li>
+              <li>Prédimensionnement de la caméra de lecture de plaque et du système de facturation, avec Guilhem.</li>
+            </ul>
+            <p>Livrables de l’équipe : cahiers des charges fonctionnel et marketing, architecture technique, rapport final avec dossier technique, soutenance.</p>
+            <ul class="cotes">
+              <li class="cote"><span class="v">680 h</span><span class="d"></span><span class="x">De travail en équipe de dix, de la lettre de mission au rapport final.</span></li>
+            </ul>
+            <ul class="tools"><li>SolidWorks</li><li>Analyse fonctionnelle</li><li>Marketing</li><li>Gestion de projet</li></ul>
+          </div>
+          <p class="credit">Modèles 3D de l’équipe du projet Léonard.</p>
+        </div>
+        <nav class="pager wrap" aria-label="Autres projets">
+          <a class="pg prev" href="#efst"><span>Projet précédent</span><b>Châssis tubulaire paramétré</b></a>
+          <a class="pg all" href="#projets"><span>Retour</span><b>Tous les projets</b></a>
+          <a class="pg next" href="#gem-gcr"><span>Projet suivant</span><b>Habitat de ballon stratosphérique</b></a>
+        </nav>
+      </article>
+
+      <!-- GEM-GCR -->
+      <article class="project" id="gem-gcr" aria-labelledby="gem-t" data-view data-title="Habitat de ballon stratosphérique" data-nav="projets">
+        <header class="p-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Fil d’Ariane"><a href="#accueil">Accueil</a><a href="#projets">Projets</a><span aria-current="page">Habitat de ballon stratosphérique</span></nav>
+            <h1 id="gem-t" tabindex="-1">Un habitat pour cellules humaines, à la limite de l’espace</h1>
+            <dl class="meta cartouche">
+              <dt>Cadre</dt><dd>PoliSpace, Politecnico di Milano</dd>
+              <dt>Rôle</dt><dd>Ingénieur structures</dd>
+              <dt>Période</dt><dd>2026</dd>
+            </dl>
+          </div>
+        </header>
+        <div class="wrap">
+          <figure class="xfig xpanel" id="xfig">
+            <svg class="xview" viewBox="0 0 480 680" role="img" aria-labelledby="xview-t"><title id="xview-t">Vue éclatée de l'habitat GEM-GCR : couvercle et joint, enveloppe aluminium, isolant XPS, cylindre interne en ABS de 200 mm de diamètre et de hauteur.</title>
+    <g class="part" data-part="abs" style="--dy:0px">
+    <path class="fill" d="M128.0,468.0 L128.0,592.0 A92,27.6 0 0 0 312.0,592.0 L312.0,468.0 A92,27.6 0 0 0 128.0,468.0 Z" />
+    <path class="fill top" fill-rule="evenodd" d="M128.0,468.0 A92,27.6 0 1 0 312.0,468.0 A92,27.6 0 1 0 128.0,468.0 Z M136.0,468.0 A84,25.2 0 1 0 304.0,468.0 A84,25.2 0 1 0 136.0,468.0 Z" />
+    <path class="thin" d="M169.4,490.9 L169.4,614.9 M291.8,485.4 L291.8,609.4" />
+    <g class="leader"><path d="M312.0,523.8 L440,523.8" /><circle cx="454" cy="523.8" r="17" /><text x="454" y="529.8">4</text></g>
+    <g class="leader dim"><path d="M128,598 L128,661.6 M312,598 L312,661.6 M130,653.6 L310,653.6" /><path class="arrow" d="M128,653.6 l9,-3.5 l0,7 Z M312,653.6 l-9,-3.5 l0,7 Z" /><text x="220" y="645.6">Ø 200</text></g>
+    <g class="leader dim"><path d="M122,468 L90,468 M122,592 L90,592 M98,470 L98,590" /><path class="arrow" d="M98,468 l-3.5,9 l7,0 Z M98,592 l-3.5,-9 l7,0 Z" /><text x="88" y="530.0" transform="rotate(-90 88 530.0)">200</text></g>
+    </g>
+    <g class="part" data-part="xps" style="--dy:145px">
+    <path class="fill" d="M110.0,315.0 L110.0,447.0 A110,33.0 0 0 0 330.0,447.0 L330.0,315.0 A110,33.0 0 0 0 110.0,315.0 Z" />
+    <path class="fill top" fill-rule="evenodd" d="M110.0,315.0 A110,33.0 0 1 0 330.0,315.0 A110,33.0 0 1 0 110.0,315.0 Z M125.0,315.0 A95,28.5 0 1 0 315.0,315.0 A95,28.5 0 1 0 125.0,315.0 Z" />
+    <path class="thin" d="M159.5,342.4 L159.5,474.4 M305.8,335.8 L305.8,467.8" />
+    <g class="leader"><path d="M330.0,374.4 L440,374.4" /><circle cx="454" cy="374.4" r="17" /><text x="454" y="380.4">3</text></g>
+    </g>
+    <g class="part" data-part="alu" style="--dy:302px">
+    <path class="fill" d="M102.0,150.0 L102.0,290.0 A118,35.4 0 0 0 338.0,290.0 L338.0,150.0 A118,35.4 0 0 0 102.0,150.0 Z" />
+    <path class="fill top" fill-rule="evenodd" d="M102.0,150.0 A118,35.4 0 1 0 338.0,150.0 A118,35.4 0 1 0 102.0,150.0 Z M108.0,150.0 A112,33.6 0 1 0 332.0,150.0 A112,33.6 0 1 0 108.0,150.0 Z" />
+    <path class="thin" d="M155.1,179.4 L155.1,319.4 M312.0,172.3 L312.0,312.3" />
+    <g class="leader"><path d="M338.0,213.0 L440,213.0" /><circle cx="454" cy="213.0" r="17" /><text x="454" y="219.0">2</text></g>
+    </g>
+    <g class="part" data-part="lid" style="--dy:398px">
+    <path class="fill inner" d="M118.5,82.0 A101.5,30.4 0 1 0 321.5,82.0 A101.5,30.4 0 1 0 118.5,82.0 Z" />
+    <path class="seal inner" d="M107.9,68.0 A112.1,33.6 0 1 0 332.1,68.0 A112.1,33.6 0 1 0 107.9,68.0 Z" />
+    <path class="fill" d="M102.0,40.0 L102.0,54.0 A118,35.4 0 0 0 338.0,54.0 L338.0,40.0 A118,35.4 0 0 0 102.0,40.0 Z" />
+    <path class="fill top" d="M102.0,40.0 A118,35.4 0 1 0 338.0,40.0 A118,35.4 0 1 0 102.0,40.0 Z" />
+    <ellipse class="bolt" cx="326.2" cy="40.0" rx="5" ry="2" />
+    <ellipse class="bolt" cx="295.1" cy="62.5" rx="5" ry="2" />
+    <ellipse class="bolt" cx="220.0" cy="71.9" rx="5" ry="2" />
+    <ellipse class="bolt" cx="144.9" cy="62.5" rx="5" ry="2" />
+    <ellipse class="bolt" cx="113.8" cy="40.0" rx="5" ry="2" />
+    <ellipse class="bolt" cx="144.9" cy="17.5" rx="5" ry="2" />
+    <ellipse class="bolt" cx="220.0" cy="8.1" rx="5" ry="2" />
+    <ellipse class="bolt" cx="295.1" cy="17.5" rx="5" ry="2" />
+    <g class="leader"><path d="M338.0,48.0 L440,48.0" /><circle cx="454" cy="48.0" r="17" /><text x="454" y="54.0">1</text></g>
+    </g>
+    </svg>
+            <ol class="parts" aria-label="Nomenclature de l'habitat">
+              <li><button type="button" data-part="lid" aria-pressed="false"><b>1</b><span>Couvercle vissé et joint<small>joint dimensionné selon la précharge des vis</small></span></button></li>
+              <li><button type="button" data-part="alu" aria-pressed="false"><b>2</b><span>Enveloppe aluminium<small>protection aux chocs</small></span></button></li>
+              <li><button type="button" data-part="xps" aria-pressed="false"><b>3</b><span>Isolant XPS<small>retenu face à l’aérogel</small></span></button></li>
+              <li><button type="button" data-part="abs" aria-pressed="false"><b>4</b><span>Cylindre interne ABS<small>imprimé en 3D, paroi de 5 mm</small></span></button></li>
+            </ol>
+            <figcaption class="xcap">
+              <p>Vue éclatée de l’habitat, redessinée d’après le modèle. Survolez ou touchez une pièce pour la repérer.</p>
+              <button class="btn xtoggle" type="button" id="xtoggle" aria-controls="xfig">Assembler</button>
+            </figcaption>
+          </figure>
+          <div class="gal" data-gal>
+            <figure class="tall"><button type="button"><img class="cover" src="../../assets/img/gem-cylindre-abs.jpg" alt="Cylindre interne bleu en ABS imprimé à l'échelle 1" loading="lazy" width="900" height="1600"></button><figcaption>Premier cylindre ABS à l’échelle 1</figcaption></figure>
+            <figure><button type="button"><img src="../../assets/img/gem-detail.jpg" alt="Vue en coupe de la paroi isolée et du joint" loading="lazy"></button><figcaption>Paroi en couches et joint</figcaption></figure>
+            <figure><button type="button"><img src="../../assets/img/gem-coupe.jpg" alt="Coupe de l'habitat empilé" loading="lazy"></button><figcaption>Coupe de l’habitat</figcaption></figure>
+            <figure class="w6"><button type="button"><img class="cover" src="../../assets/img/gem-prototypes-petg.jpg" alt="Prototypes de modules imprimés en PETG bleu" loading="lazy"></button><figcaption>Prototypes PETG pour tester les filetages</figcaption></figure>
+            <figure><button type="button"><img class="cover" src="../../assets/img/gem-module-echelle.jpg" alt="Module imprimé posé à côté d'une gourde pour l'échelle" loading="lazy"></button><figcaption>Module réduit, gourde pour l’échelle</figcaption></figure>
+            <figure><button type="button"><img src="../../assets/img/gem-organisation.jpg" alt="Schéma de l'organisation interne de l'habitat" loading="lazy"></button><figcaption>Organisation interne, dossier BEXUS</figcaption></figure>
+          </div>
+          <div class="p-text">
+            <div class="flag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+              <p>Notre proposition est présélectionnée pour l’atelier de sélection REXUS/BEXUS de l’ESA, à l’ESTEC (Pays-Bas), du 1<sup>er</sup> au 3 décembre 2026.</p>
+            </div>
+            <p>Le projet GEM-GCR envoie des cultures de cellules humaines dans la stratosphère, sous ballon, pour mesurer les mutations dues aux rayons cosmiques galactiques. Pendant le vol, l’habitat doit les garder à 37 °C et à 1 atm.</p>
+            <h2>Ce que j’ai fait</h2>
+            <ul>
+              <li>Passage d’une boîte rectangulaire à un <b>cylindre modulaire</b> : plus simple à imprimer et à assembler, plus résistant à la pression et aux chocs.</li>
+              <li>Architecture en couches : cylindre interne en ABS imprimé, isolant XPS, enveloppe en aluminium, joint dimensionné selon la précharge des vis.</li>
+              <li>Prototypes en PETG à échelle réduite pour valider les filetages d’assemblage (mai 2026), puis premier cylindre en ABS à l’échelle 1 (octobre 2026).</li>
+              <li>Intégration de l’électronique et des autres sous-systèmes ; choix de l’isolation, de la soupape de sécurité et du refroidissement.</li>
+              <li>Rédaction de la partie structure du dossier de candidature BEXUS, envoyé à l’ESA en octobre 2026.</li>
+            </ul>
+            <ul class="cotes">
+              <li class="cote"><span class="v">Ø 200 × 200 mm</span><span class="d"></span><span class="x">Cylindre interne en ABS, paroi de 5 mm.</span></li>
+              <li class="cote"><span class="v">374 g · 10 h</span><span class="d"></span><span class="x">Masse et durée d’impression du premier cylindre à l’échelle 1.</span></li>
+              <li class="cote"><span class="v">2 atm · 2,5 m</span><span class="d"></span><span class="x">Essais prévus par le programme BEXUS : mise en pression et chute.</span></li>
+            </ul>
+            <p>Une quinzaine d’étudiants répartis en quatre sous-systèmes, en anglais. J’ai suivi l’équipe sur place de février à juillet, puis à distance depuis la France.</p>
+            <ul class="tools"><li>Fusion 360</li><li>Impression 3D ABS et PETG</li><li>Dimensionnement</li><li>Dossier ESA</li><li>Anglais</li></ul>
+          </div>
+        </div>
+        <nav class="pager wrap" aria-label="Autres projets">
+          <a class="pg prev" href="#auraflow"><span>Projet précédent</span><b>Le plein sans sortir de sa voiture</b></a>
+          <a class="pg all" href="#projets"><span>Retour</span><b>Tous les projets</b></a>
+          <a class="pg next" href="#mat-rotor"><span>Projet suivant</span><b>Mât rotor d’hélicoptère</b></a>
+        </nav>
+      </article>
+
+      <!-- Mât rotor -->
+      <article class="project" id="mat-rotor" aria-labelledby="mat-t" data-view data-title="Mât rotor d’hélicoptère" data-nav="projets">
+        <header class="p-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Fil d’Ariane"><a href="#accueil">Accueil</a><a href="#projets">Projets</a><span aria-current="page">Mât rotor d’hélicoptère</span></nav>
+            <h1 id="mat-t" tabindex="-1">Le mât rotor d’un hélicoptère, vérifié par le calcul et par l’essai</h1>
+            <dl class="meta cartouche">
+              <dt>Cadre</dt><dd>Machine Design, Politecnico di Milano</dd>
+              <dt>Rôle</dt><dd>Calculs et simulation, groupe de trois</dd>
+              <dt>Période</dt><dd>Fév. – juil. 2026</dd>
+            </dl>
+          </div>
+        </header>
+        <div class="wrap">
+          <figure class="sfig xpanel">
+            <svg class="sch" viewBox="0 0 760 290" role="img" aria-labelledby="sch-heli-t"><title id="sch-heli-t">Schéma de principe : hélicoptère vu de côté, avec une vue de détail sur le mât rotor et sa contrainte de Von Mises</title><path class="fl" d="M70,200 C70,150 120,130 180,128 L300,128 C330,128 345,150 345,175 L345,205 C345,225 320,232 290,232 L150,232 C100,232 70,225 70,200 Z"/><path class="fl2" d="M88,192 C92,162 120,146 160,143 L160,192 Z"/><path class="fl" d="M340,162 L520,171 L520,183 L340,200 Z"/><path class="fl" d="M503,172 L524,122 L540,122 L533,178 Z"/><circle class="thin" cx="535" cy="140" r="22"/><path class="ln" d="M120,262 L312,262 M112,262 Q98,262 98,252 M150,232 L145,262 M282,232 L287,262"/><rect class="hl" x="231" y="96" width="12" height="32" rx="2"/><ellipse class="fl" cx="237" cy="95" rx="15" ry="5"/><path class="ln thick" d="M58,90 L416,97"/><circle class="hls dash" cx="237" cy="112" r="22"/><path class="hls" d="M259,108 L569,101"/><clipPath id="clip-heli"><circle cx="650" cy="105" r="80"/></clipPath><circle cx="650" cy="105" r="80" fill="#fff"/><image href="../../assets/img/milan-mat-zoom.jpg" x="570" y="25" width="160" height="160" clip-path="url(#clip-heli)" preserveAspectRatio="xMidYMid slice"/><circle class="hls" cx="650" cy="105" r="80"/><g class="mk"><circle cx="192" cy="116" r="13"/><text x="192" y="121">1</text></g><g class="mk"><circle cx="712" cy="182" r="13"/><text x="712" y="187">2</text></g></svg>
+            <ol class="legend"><li><b>1</b><span>Mât rotor principal, vérifié en statique, en fatigue et au flambement</span></li><li><b>2</b><span>Vue de détail : zone la plus sollicitée, modèle Abaqus</span></li></ol>
+            <figcaption class="xcap"><p>Schéma de principe ; la bulle reprend notre modèle Abaqus.</p></figcaption>
+          </figure>
+          <div class="gal" data-gal>
+            <figure class="w6"><button type="button"><img src="../../assets/img/milan-mat-vonmises.jpg" alt="Champ de contrainte de Von Mises sur le mât rotor, Abaqus" loading="lazy"></button><figcaption>Modèle Abaqus : la zone la plus sollicitée. Ses valeurs, faussées par une incohérence d’unités, n’ont pas été retenues.</figcaption></figure><figure class="w4"><button type="button"><img src="../../assets/img/milan-md-contraintes.jpg" alt="Croquis de l’état de contrainte au point critique du mât" loading="lazy"></button><figcaption>État de contrainte au point critique</figcaption></figure><figure class="w2"><button type="button"><img src="../../assets/img/milan-md-mohr.jpg" alt="Cercle de Mohr au point critique du mât" loading="lazy"></button><figcaption>Cercle de Mohr</figcaption></figure>
+          </div>
+          <div class="p-text">
+            <p>Vérification statique et en fatigue du mât rotor principal d’un hélicoptère, un arbre creux de 158 mm de diamètre soumis à la fois à un effort axial, à de la flexion et à de la torsion. Avec François Gräff et Romain Dufrénoy, j’ai fait les calculs à la main, la simulation sous Abaqus et la rédaction du rapport.</p>
+            <ul>
+              <li>Statique : critère de Von Mises.</li>
+              <li>Fatigue : critère de Sines.</li>
+              <li>Stabilité : flambement d’Euler.</li>
+            </ul>
+            <ul class="cotes">
+            <li class="cote"><span class="v">575 MPa</span><span class="d"></span><span class="x">Contrainte de Von Mises calculée au point critique.</span></li>
+            <li class="cote"><span class="v">425 MPa</span><span class="d"></span><span class="x">Moyenne mesurée sur trois essais : le calcul est conservateur.</span></li>
+            <li class="cote"><span class="v">1,55</span><span class="d"></span><span class="x">Coefficient de sécurité statique ; 1,58 en fatigue (Sines).</span></li>
+          </ul>
+          <p>Le modèle Abaqus donnait des contraintes incohérentes avec le calcul : nous avons identifié une incohérence d’unités entre la géométrie importée et les chargements. La leçon : vérifier les unités avant de croire un résultat. <a class="more" href="#milan">Les cours à Milan</a></p>
+          <ul class="tools"><li>Abaqus</li><li>Von Mises</li><li>Tresca</li><li>Sines</li><li>Flambement d’Euler</li><li>Cercle de Mohr</li></ul>
+          </div>
+        </div>
+        <nav class="pager wrap" aria-label="Autres projets">
+          <a class="pg prev" href="#gem-gcr"><span>Projet précédent</span><b>Habitat de ballon stratosphérique</b></a>
+          <a class="pg all" href="#projets"><span>Retour</span><b>Tous les projets</b></a>
+          <a class="pg next" href="#ouvrages-acier"><span>Projet suivant</span><b>Trois ouvrages en acier</b></a>
+        </nav>
+      </article>
+
+      <!-- OUVRAGES EN ACIER -->
+      <article class="project" id="ouvrages-acier" aria-labelledby="ouvrages-acier-t" data-view data-title="Trois ouvrages en acier" data-nav="projets">
+        <header class="p-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Fil d’Ariane"><a href="#accueil">Accueil</a><a href="#projets">Projets</a><span aria-current="page">Trois ouvrages en acier</span></nav>
+            <h1 id="ouvrages-acier-t" tabindex="-1">Du bureau d’études à l’atelier : trois ouvrages en acier</h1>
+            <dl class="meta cartouche">
+              <dt>Cadre</dt><dd>Un industriel de l’Isère, construction métallique</dd>
+              <dt>Rôle</dt><dd>Stage de BTS, 8 semaines</dd>
+              <dt>Période</dt><dd>Mai – juillet 2022</dd>
+            </dl>
+          </div>
+        </header>
+        <div class="wrap">
+          <figure class="sfig xpanel">
+            <svg class="sch" viewBox="0 0 640 340" role="img" aria-labelledby="sch-mat-t"><title id="sch-mat-t">Schéma de principe : mât de brise-roche avec crinoline, passerelle, bras hydraulique, ancrage et efforts</title><rect class="fl2" x="130" y="300" width="140" height="30"/><path class="ln dash" d="M160,292 L160,324 M172,292 L172,324 M228,292 L228,324 M240,292 L240,324"/><rect class="fl2" x="150" y="290" width="100" height="10"/><rect class="fl" x="180" y="92" width="40" height="198"/><path class="ln" d="M228,110 L228,290 M248,110 L248,290"/><path class="thin" d="M228,118 L248,118 M228,136 L248,136 M228,154 L248,154 M228,172 L248,172 M228,190 L248,190 M228,208 L248,208 M228,226 L248,226 M228,244 L248,244 M228,262 L248,262 M228,280 L248,280 "/><path class="thin" d="M226,140 C276,132 278,152 226,148 M226,170 C276,162 278,182 226,178 M226,200 C276,192 278,212 226,208 M226,230 C276,222 278,242 226,238 M226,260 C276,252 278,272 226,268 M272,136 L272,262"/><rect class="fl2" x="150" y="84" width="150" height="8"/><path class="thin" d="M150,84 L150,62 M300,84 L300,62 M150,62 L300,62 M225,84 L225,62"/><path class="tube-o" d="M212,78 L330,40 L440,120"/><path class="tube-i" d="M212,78 L330,40 L440,120"/><circle class="fl" cx="212" cy="78" r="6"/><circle class="fl" cx="330" cy="40" r="6"/><rect class="hl" x="430" y="118" width="22" height="52" rx="3"/><path class="dot" d="M436,170 L446,170 L441,190 Z"/><path class="fl2" d="M380,300 L398,258 L428,242 L470,252 L500,300 Z"/><path class="thin" d="M410,300 L420,262 M445,300 L452,256 M470,300 L476,268"/><path class="ln" d="M20,300 L130,300"/><path class="thin" d="M28,300 l-8,10 M42,300 l-8,10 M56,300 l-8,10 M70,300 l-8,10 M84,300 l-8,10 M98,300 l-8,10 M112,300 l-8,10 M126,300 l-8,10 "/><path class="ln" d="M270,300 L620,300"/><path class="thin" d="M278,300 l-8,10 M292,300 l-8,10 M306,300 l-8,10 M320,300 l-8,10 M334,300 l-8,10 M348,300 l-8,10 M362,300 l-8,10 M376,300 l-8,10 M390,300 l-8,10 M404,300 l-8,10 M418,300 l-8,10 M432,300 l-8,10 M446,300 l-8,10 M460,300 l-8,10 M474,300 l-8,10 M488,300 l-8,10 M502,300 l-8,10 M516,300 l-8,10 M530,300 l-8,10 M544,300 l-8,10 M558,300 l-8,10 M572,300 l-8,10 M586,300 l-8,10 M600,300 l-8,10 M614,300 l-8,10 "/><path class="thin" d="M104,130 L168,130"/><path class="arrow" d="M172.0,130.0 L165.0,133.2 L165.0,126.8 Z"/><path class="thin" d="M104,170 L168,170"/><path class="arrow" d="M172.0,170.0 L165.0,173.2 L165.0,166.8 Z"/><path class="thin" d="M104,210 L168,210"/><path class="arrow" d="M172.0,210.0 L165.0,213.2 L165.0,206.8 Z"/><path class="thin" d="M470,214 L470,176"/><path class="arrow" d="M470.0,172.0 L473.6,180.0 L466.4,180.0 Z"/><path class="hls" d="M164,290 A40,40 0 0 1 236,290"/><path class="arrow hlf" d="M236,290 L228,280 L242,281 Z"/><text class="t" x="34" y="276">Moment</text><g class="mk"><circle cx="160" cy="246" r="13"/><text x="160" y="251">1</text></g><g class="mk"><circle cx="300" cy="200" r="13"/><text x="300" y="205">2</text></g><g class="mk"><circle cx="318" cy="22" r="13"/><text x="318" y="27">3</text></g><g class="mk"><circle cx="292" cy="320" r="13"/><text x="292" y="325">4</text></g></svg>
+            <ol class="legend"><li><b>1</b><span>Mât, dimensionné au moment à la base</span></li><li><b>2</b><span>Crinoline et passerelle, selon la norme NF E 85‑016</span></li><li><b>3</b><span>Bras et brise-roche hydraulique</span></li><li><b>4</b><span>Ancrage par 6 goujons</span></li></ol>
+            <figcaption class="xcap"><p>Schéma de principe. Flèches : vent sur le mât, choc du brise-roche, moment à la base.</p></figcaption>
+          </figure>
+          <div class="gal" data-gal>
+            <figure><button type="button"><img class="cover" src="../../assets/img/brh-installation.jpg" alt="Brise-roche sur son mât au-dessus du concasseur" loading="lazy"></button><figcaption>Brise-roche au-dessus du concasseur</figcaption></figure>
+            <figure><button type="button"><img class="cover" src="../../assets/img/brh-mat-atelier.jpg" alt="Mât fabriqué à l'atelier" loading="lazy"></button><figcaption>Le mât à l’atelier</figcaption></figure>
+            <figure class="w2"><button type="button"><img src="../../assets/img/brh-mat.jpg" alt="Mât avec crinoline et passerelle" loading="lazy"></button><figcaption>Mât et crinoline</figcaption></figure>
+            <figure class="w2"><button type="button"><img src="../../assets/img/rack-3d.jpg" alt="Étagère du rack à tôle en 3D" loading="lazy"></button><figcaption>Rack à tôle</figcaption></figure>
+            <figure class="w2"><button type="button"><img src="../../assets/img/hotte-3d.jpg" alt="Hotte d'aspiration en tôle pliée" loading="lazy"></button><figcaption>Hotte d’aspiration</figcaption></figure>
+            <figure class="w6"><button type="button"><img class="cover" src="../../assets/img/rack-atelier.jpg" alt="Plateau du rack soudé à l'atelier" loading="lazy"></button><figcaption>Plateau soudé par mes soins</figcaption></figure>
+          </div>
+          <div class="p-text">
+            <p>J’ai pris en charge les petits projets du bureau d’études, de la 3D à la mise en plan avec débits pour la découpe plasma, et j’ai fabriqué une partie de mes pièces à l’atelier.</p>
+            <h2>Mât de brise-roche hydraulique</h2>
+            <p>Mât, crinoline et passerelle selon la norme NF E 85‑016. Calcul du moment à la base (statique, choc du brise-roche, vent) pour dimensionner l’ancrage.</p>
+            <h2>Rack à tôle et hotte d’aspiration</h2>
+            <p>Un rack à tôle 4000 × 2000 en cornières, qui gagne de la hauteur entre étages, dont j’ai soudé un plateau. Une hotte en tôle pliée de 3 mm, à faces interchangeables, pour un client.</p>
+            <h2>Et ensuite</h2>
+            <p>La même année, j’ai créé ma micro-entreprise pour continuer en indépendant. <a class="more" href="#kbe">Voir KBE</a></p>
+            <ul class="tools"><li>SolidWorks</li><li>AutoCAD</li><li>Mise en plan</li><li>Débit plasma</li><li>Soudure</li></ul>
+          </div>
+        </div>
+        <nav class="pager wrap" aria-label="Autres projets">
+          <a class="pg prev" href="#mat-rotor"><span>Projet précédent</span><b>Mât rotor d’hélicoptère</b></a>
+          <a class="pg all" href="#projets"><span>Retour</span><b>Tous les projets</b></a>
+          <a class="pg next" href="#kbe"><span>Projet suivant</span><b>KBE, ma micro-entreprise</b></a>
+        </nav>
+      </article>
+
+      <!-- KBE -->
+      <article class="project" id="kbe" aria-labelledby="kbe-t" data-view data-title="KBE, ma micro-entreprise" data-nav="projets">
+        <header class="p-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Fil d’Ariane"><a href="#accueil">Accueil</a><a href="#projets">Projets</a><span aria-current="page">KBE, ma micro-entreprise</span></nav>
+            <h1 id="kbe-t" tabindex="-1">KBE, ma micro-entreprise de conception mécanique</h1>
+            <dl class="meta cartouche">
+              <dt>Rôle</dt><dd>Fondateur</dd>
+              <dt>Client principal</dt><dd>Un industriel de l’Isère</dd>
+              <dt>Période</dt><dd>Depuis 2022</dd>
+            </dl>
+          </div>
+        </header>
+        <div class="wrap">
+          <ol class="flow" aria-label="Déroulement d’une mission">
+            <li><b>1</b><span class="ft">Relevé sur site</span><span class="fd">Prise de cotes sur un site de carrière, jusqu’à l’intérieur d’un crible vibrant.</span></li>
+            <li><b>2</b><span class="ft">Modèle 3D</span><span class="fd">Reconstitution de la géométrie existante.</span></li>
+            <li><b>3</b><span class="ft">Mise en plan 2D</span><span class="fd">Plans cotés, prêts à être exploités.</span></li>
+            <li><b>4</b><span class="ft">Livraison</span><span class="fd">Modèles et plans remis au client.</span></li>
+          </ol>
+          <div class="p-text">
+            <p>J’ai créé KBE en 2022, l’année de mon stage de BTS, et je la mène en parallèle de mes études. J’y réalise des prestations de bureau d’études : modélisation 3D, mise en plan 2D et reconstitution de géométrie.</p>
+            <ul class="cotes">
+              <li class="cote"><span class="v">514 h</span><span class="d"></span><span class="x">Facturées à un industriel de l’Isère.</span></li>
+              <li class="cote"><span class="v">Depuis 2022</span><span class="d"></span><span class="x">En parallèle du BTS, de la prépa et de l’école d’ingénieurs.</span></li>
+            </ul>
+            <p>Ce que ça m’apporte : travailler directement pour un client, de sa demande jusqu’au plan livré.</p>
+            <p><a class="more" href="../../entreprises/">Voir les offres de KBE et demander un devis</a></p>
+            <ul class="tools"><li>Modélisation 3D</li><li>Mise en plan</li><li>Relevé de cotes</li><li>Relation client</li></ul>
+          </div>
+        </div>
+        <nav class="pager wrap" aria-label="Autres projets">
+          <a class="pg prev" href="#ouvrages-acier"><span>Projet précédent</span><b>Trois ouvrages en acier</b></a>
+          <a class="pg all" href="#projets"><span>Retour</span><b>Tous les projets</b></a>
+          <a class="pg next" href="#expleo"><span>Projet suivant</span><b>Quille amortie de télécabine</b></a>
+        </nav>
+      </article>
+
+  <div id="milan" data-view data-title="Un semestre à Milan" data-nav="milan">
+  <header class="p-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d’Ariane"><a href="#accueil">Accueil</a><span aria-current="page">Milan</span></nav>
+      <h1 id="milan-t" tabindex="-1">Un semestre à Milan</h1>
+      <p class="p-lede">De février à juillet 2026, au Politecnico di Milano, en anglais : quatre cours d’ingénierie aérospatiale, chacun avec ses exercices, ses travaux pratiques ou son projet.</p>
+    </div>
+  </header>
+  <section class="sec alt" aria-labelledby="milan-t">
+    <div class="wrap">
+      <div class="courses">
+        <article class="course">
+          <div class="course-vis"><svg class="sch" viewBox="0 0 480 300" role="img" aria-labelledby="sch-lam-t"><title id="sch-lam-t">Schéma : stratifié composite [+45/−45]s éclaté, pli par pli, sous traction</title><path class="fl2" d="M160.0,96.0 L390.0,96.0 L390.0,103.0 L160.0,103.0 Z"/><path class="fl" d="M70.0,34.0 L300.0,34.0 L390.0,96.0 L160.0,96.0 Z"/><path class="hls" d="M289.6,34.0 L304.1,36.8 M265.2,34.0 L313.6,43.4 M240.8,34.0 L323.2,50.0 M216.4,34.0 L332.7,56.5 M192.0,34.0 L342.3,63.1 M167.6,34.0 L351.8,69.7 M143.2,34.0 L361.4,76.3 M118.8,34.0 L370.9,82.8 M94.4,34.0 L380.5,89.4 M70.0,34.0 L390.0,96.0 M79.5,40.6 L365.6,96.0 M89.1,47.2 L341.2,96.0 M98.6,53.7 L316.8,96.0 M108.2,60.3 L292.4,96.0 M117.7,66.9 L268.0,96.0 M127.3,73.5 L243.6,96.0 M136.8,80.0 L219.2,96.0 M146.4,86.6 L194.8,96.0 M155.9,93.2 L170.4,96.0"/><text class="t" x="405" y="72">+45°</text><path class="fl2" d="M160.0,158.0 L390.0,158.0 L390.0,165.0 L160.0,165.0 Z"/><path class="fl" d="M70.0,96.0 L300.0,96.0 L390.0,158.0 L160.0,158.0 Z"/><path class="thin" d="M74.1,98.8 L80.4,96.0 M83.6,105.4 L104.8,96.0 M93.2,112.0 L129.2,96.0 M102.7,118.5 L153.6,96.0 M112.3,125.1 L178.0,96.0 M121.8,131.7 L202.4,96.0 M131.4,138.3 L226.8,96.0 M140.9,144.8 L251.2,96.0 M150.5,151.4 L275.6,96.0 M160.0,158.0 L300.0,96.0 M184.4,158.0 L309.5,102.6 M208.8,158.0 L319.1,109.2 M233.2,158.0 L328.6,115.7 M257.6,158.0 L338.2,122.3 M282.0,158.0 L347.7,128.9 M306.4,158.0 L357.3,135.5 M330.8,158.0 L366.8,142.0 M355.2,158.0 L376.4,148.6 M379.6,158.0 L385.9,155.2"/><text class="t" x="405" y="134">−45°</text><path class="fl2" d="M160.0,220.0 L390.0,220.0 L390.0,227.0 L160.0,227.0 Z"/><path class="fl" d="M70.0,158.0 L300.0,158.0 L390.0,220.0 L160.0,220.0 Z"/><path class="thin" d="M74.1,160.8 L80.4,158.0 M83.6,167.4 L104.8,158.0 M93.2,174.0 L129.2,158.0 M102.7,180.5 L153.6,158.0 M112.3,187.1 L178.0,158.0 M121.8,193.7 L202.4,158.0 M131.4,200.3 L226.8,158.0 M140.9,206.8 L251.2,158.0 M150.5,213.4 L275.6,158.0 M160.0,220.0 L300.0,158.0 M184.4,220.0 L309.5,164.6 M208.8,220.0 L319.1,171.2 M233.2,220.0 L328.6,177.7 M257.6,220.0 L338.2,184.3 M282.0,220.0 L347.7,190.9 M306.4,220.0 L357.3,197.5 M330.8,220.0 L366.8,204.0 M355.2,220.0 L376.4,210.6 M379.6,220.0 L385.9,217.2"/><text class="t" x="405" y="196">−45°</text><path class="fl2" d="M160.0,282.0 L390.0,282.0 L390.0,289.0 L160.0,289.0 Z"/><path class="fl" d="M70.0,220.0 L300.0,220.0 L390.0,282.0 L160.0,282.0 Z"/><path class="hls" d="M289.6,220.0 L304.1,222.8 M265.2,220.0 L313.6,229.4 M240.8,220.0 L323.2,236.0 M216.4,220.0 L332.7,242.5 M192.0,220.0 L342.3,249.1 M167.6,220.0 L351.8,255.7 M143.2,220.0 L361.4,262.3 M118.8,220.0 L370.9,268.8 M94.4,220.0 L380.5,275.4 M70.0,220.0 L390.0,282.0 M79.5,226.6 L365.6,282.0 M89.1,233.2 L341.2,282.0 M98.6,239.7 L316.8,282.0 M108.2,246.3 L292.4,282.0 M117.7,252.9 L268.0,282.0 M127.3,259.5 L243.6,282.0 M136.8,266.0 L219.2,282.0 M146.4,272.6 L194.8,282.0 M155.9,279.2 L170.4,282.0"/><text class="t" x="405" y="258">+45°</text><path class="thin" d="M40,170 L8,170 M420,170 L452,170"/><path class="arrow" d="M4,170 l10,-5 l0,10 Z M456,170 l-10,-5 l0,10 Z"/></svg></div>
+          <div class="course-body">
+            <h2>Structural Analysis of Aerospace Vehicles</h2>
+            <p class="prof">Prof. Alessandro Airoldi</p>
+            <p><b>Le cours.</b> Les éléments finis appliqués aux structures d’avion (plaques de Mindlin, verrouillage en cisaillement, convergence), les composites (théorie des stratifiés, fissuration de la matrice, délaminage, essai DCB), les marges de sécurité, les entailles, le flambement des panneaux raidis.</p>
+            <p><b>Ce qu’on a fait.</b> 8 travaux pratiques en éléments finis : plaques composites et sandwich, rivets, instabilité, intégrité structurelle. Examen écrit, puis oral.</p>
+            <p class="course-note">Le schéma : un stratifié [+45/−45]s. Symétrique et équilibré, il reste plan et rectangulaire quand on le tire.</p>
+          </div>
+        </article>
+        <article class="course">
+          <div class="course-vis"><svg class="sch" viewBox="0 0 480 300" role="img" aria-labelledby="sch-sec-t"><title id="sch-sec-t">Schéma : section type d'aile à deux degrés de liberté, pompage h et tangage α, avec ressorts kh et kα, sous un vent U</title><path class="ln" d="M120,286 L360,286"/><path class="thin" d="M128,286 l-8,10 M142,286 l-8,10 M156,286 l-8,10 M170,286 l-8,10 M184,286 l-8,10 M198,286 l-8,10 M212,286 l-8,10 M226,286 l-8,10 M240,286 l-8,10 M254,286 l-8,10 M268,286 l-8,10 M282,286 l-8,10 M296,286 l-8,10 M310,286 l-8,10 M324,286 l-8,10 M338,286 l-8,10 M352,286 l-8,10 "/><path class="ln" d="M220,162 L220,186 L228,192 L212,201 L228,210 L212,219 L228,228 L212,237 L228,246 L212,255 L228,264 L220,276 L220,286"/><text class="t" x="238" y="236">k<tspan class="sub" dy="5">h</tspan></text><g transform="rotate(-9 220 150)"><path class="fl" d="M110,150 C118,126 190,121 250,128 C305,134 352,145 392,150 C352,154 305,160 250,164 C190,171 118,172 110,150 Z"/><path class="thin dash" d="M100,150 L410,150"/></g><path class="hls" d="M224.0,150.0 L224.0,150.2 L224.1,150.4 L224.1,150.5 L224.1,150.7 L224.1,150.9 L224.1,151.1 L224.1,151.3 L224.1,151.5 L224.1,151.7 L224.0,151.9 L224.0,152.1 L223.9,152.3 L223.9,152.5 L223.8,152.7 L223.7,152.9 L223.6,153.1 L223.5,153.2 L223.4,153.4 L223.3,153.6 L223.1,153.8 L223.0,153.9 L222.8,154.1 L222.7,154.3 L222.5,154.4 L222.3,154.6 L222.1,154.7 L221.9,154.8 L221.7,155.0 L221.5,155.1 L221.3,155.2 L221.1,155.3 L220.9,155.4 L220.7,155.4 L220.4,155.5 L220.2,155.6 L219.9,155.6 L219.7,155.6 L219.4,155.7 L219.2,155.7 L218.9,155.7 L218.7,155.7 L218.4,155.7 L218.1,155.6 L217.9,155.6 L217.6,155.5 L217.4,155.5 L217.1,155.4 L216.8,155.3 L216.6,155.2 L216.3,155.0 L216.1,154.9 L215.8,154.8 L215.6,154.6 L215.4,154.5 L215.2,154.3 L214.9,154.1 L214.7,153.9 L214.5,153.7 L214.3,153.5 L214.1,153.2 L214.0,153.0 L213.8,152.7 L213.6,152.5 L213.5,152.2 L213.4,151.9 L213.2,151.6 L213.1,151.4 L213.0,151.1 L212.9,150.8 L212.9,150.4 L212.8,150.1 L212.8,149.8 L212.7,149.5 L212.7,149.2 L212.7,148.8 L212.7,148.5 L212.8,148.2 L212.8,147.9 L212.9,147.5 L212.9,147.2 L213.0,146.9 L213.1,146.6 L213.3,146.2 L213.4,145.9 L213.5,145.6 L213.7,145.3 L213.9,145.0 L214.1,144.7 L214.3,144.4 L214.5,144.1 L214.7,143.9 L215.0,143.6 L215.2,143.4 L215.5,143.1 L215.8,142.9 L216.1,142.7 L216.4,142.5 L216.7,142.3 L217.0,142.1 L217.4,141.9 L217.7,141.8 L218.1,141.6 L218.4,141.5 L218.8,141.4 L219.2,141.3 L219.6,141.3 L219.9,141.2 L220.3,141.2 L220.7,141.1 L221.1,141.1 L221.5,141.2 L221.9,141.2 L222.3,141.2 L222.7,141.3 L223.1,141.4 L223.5,141.5 L223.9,141.6 L224.3,141.8 L224.6,141.9 L225.0,142.1 L225.4,142.3 L225.8,142.5 L226.1,142.7 L226.5,143.0 L226.8,143.2 L227.1,143.5 L227.4,143.8 L227.7,144.1 L228.0,144.4 L228.3,144.7 L228.6,145.1 L228.8,145.4 L229.0,145.8 L229.3,146.2 L229.5,146.6 L229.6,147.0 L229.8,147.4 L230.0,147.8 L230.1,148.3 L230.2,148.7 L230.3,149.2 L230.4,149.6 L230.4,150.1 L230.4,150.5 L230.4,151.0 L230.4,151.5 L230.4,151.9 L230.4,152.4 L230.3,152.8 L230.2,153.3 L230.1,153.8 L229.9,154.2 L229.8,154.7 L229.6,155.1 L229.4,155.6 L229.2,156.0 L229.0,156.4 L228.7,156.8 L228.4,157.3 L228.1,157.6 L227.8,158.0 L227.5,158.4 L227.1,158.8 L226.8,159.1 L226.4,159.4 L226.0,159.7 L225.6,160.0 L225.2,160.3 L224.7,160.6 L224.3,160.8 L223.8,161.0 L223.3,161.2 L222.9,161.4 L222.4,161.6 L221.9,161.7 L221.3,161.8 L220.8,161.9 L220.3,162.0 L219.8,162.0 L219.2,162.0 L218.7,162.0 L218.2,162.0 L217.6,162.0 L217.1,161.9 L216.6,161.8 L216.0,161.7 L215.5,161.5 L215.0,161.4 L214.5,161.2 L214.0,161.0 L213.5,160.7 L213.0,160.5 L212.5,160.2 L212.0,159.9 L211.6,159.6 L211.1,159.2 L210.7,158.8 L210.3,158.5 L209.9,158.0 L209.5,157.6 L209.2,157.2 L208.8,156.7 L208.5,156.2 L208.2,155.7 L207.9,155.2 L207.6,154.7 L207.4,154.2 L207.2,153.6 L207.0,153.1 L206.8,152.5 L206.7,151.9 L206.6,151.4 L206.5,150.8 L206.4,150.2 L206.4,149.6 L206.4,149.0 L206.4,148.4 L206.4,147.8 L206.5,147.2 L206.6,146.6 L206.7,146.0 L206.8,145.4 L207.0,144.8 L207.2,144.2 L207.5,143.6 L207.7,143.0 L208.0,142.5 L208.3,141.9 L208.6,141.4 L209.0,140.9 L209.4,140.4 L209.8,139.9 L210.2,139.4 L210.6,139.0 L211.1,138.5 L211.6,138.1 L212.1,137.7 L212.6,137.3 L213.2,137.0 L213.7,136.7 L214.3,136.3 L214.9,136.1 L215.5,135.8 L216.1,135.6 L216.7,135.4 L217.4,135.2 L218.0,135.1 L218.7,134.9 L219.3,134.9 L220.0,134.8 L220.7,134.8 L221.3,134.8 L222.0,134.8 L222.7,134.9 L223.4,134.9 L224.0,135.1 L224.7,135.2 L225.4,135.4 L226.0,135.6 L226.7,135.8 L227.3,136.1 L227.9,136.4 L228.5,136.7 L229.1,137.1 L229.7,137.5 L230.3,137.9 L230.9,138.3 L231.4,138.8 L231.9,139.2 L232.4,139.7 L232.9,140.3 L233.3,140.8 L233.8,141.4 L234.2,142.0 L234.5,142.6 L234.9,143.2 L235.2,143.9 L235.5,144.5 L235.8,145.2 L236.0,145.9 L236.2,146.6 L236.4,147.3 L236.6,148.0 L236.7,148.7 L236.8,149.5 L236.8,150.2 L236.8,151.0 L236.8,151.7 L236.8,152.4 L236.7,153.2 L236.6,153.9 L236.4,154.7 L236.3,155.4 L236.0,156.1 L235.8,156.8 L235.5,157.5 L235.2,158.2 L234.9,158.9 L234.5,159.6"/><circle class="dot" cx="220" cy="150" r="3.5"/><text class="t" x="160" y="104">k<tspan class="sub" dy="5">α</tspan></text><path class="thin" d="M18,112 L82,112"/><path class="arrow" d="M88,112 l-10,-5 l0,10 Z"/><path class="thin" d="M18,150 L82,150"/><path class="arrow" d="M88,150 l-10,-5 l0,10 Z"/><path class="thin" d="M18,188 L82,188"/><path class="arrow" d="M88,188 l-10,-5 l0,10 Z"/><text class="t" x="40" y="96">U</text><path class="thin" d="M430,108 L430,176"/><path class="arrow" d="M430,102 l-5,10 l10,0 Z M430,182 l-5,-10 l10,0 Z"/><text class="t" x="442" y="148">h</text><path class="thin" d="M378,98 A160,160 0 0 1 392,140"/><path class="arrow" d="M376,93 l-1,11 l9,-4 Z"/><text class="t" x="394" y="104">α</text></svg></div>
+          <div class="course-body">
+            <h2>Structural Dynamics</h2>
+            <p class="prof">Prof. Pierangelo Masarati</p>
+            <p><b>Le cours.</b> La dynamique des structures et l’aéroélasticité : section type d’aile, efficacité des gouvernes, aile en flèche, modes propres, amortissement, vibrations aléatoires, aérodynamique instationnaire (Theodorsen, Wagner) et flottement.</p>
+            <p><b>Ce qu’on a fait.</b> 17 séances d’exercices de février à mai, sur des systèmes amortis et des structures de type aile d’avion.</p>
+            <p class="course-note">Le schéma : la section type, deux degrés de liberté (pompage h, tangage α) retenus par deux ressorts, sous un vent U.</p>
+          </div>
+        </article>
+        <article class="course">
+          <div class="course-vis"><div class="gal" data-gal><figure class="w6"><button type="button"><img src="../../assets/img/milan-md-mohr.jpg" alt="Cercle de Mohr au point critique du mât, tiré de notre rapport" loading="lazy"></button><figcaption>Cercle de Mohr au point critique du mât</figcaption></figure></div></div>
+          <div class="course-body">
+            <h2>Machine Design</h2>
+            <p class="prof">Prof. Andrea Manes</p>
+            <p><b>Le cours.</b> Le dimensionnement des organes de machines : résistance statique, fatigue, effets d’entaille, instabilité, avec 12 séances d’exercices.</p>
+            <p><b>Le projet.</b> Le mât rotor d’un hélicoptère, en groupe de trois : calcul statique, fatigue, flambement, modèle Abaqus et comparaison avec des essais. <a class="more" href="#mat-rotor">Voir le projet</a></p>
+            <ul class="mini">
+              <li><span class="v">575 MPa</span><span>calculés (Von Mises)</span></li>
+              <li><span class="v">425 MPa</span><span>mesurés en essai</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="course">
+          <div class="course-vis"><div class="gal" data-gal><figure class=""><button type="button"><img src="../../assets/img/milan-wind-valeurs-propres.jpg" alt="Évolution des valeurs propres de la section du tablier avec la vitesse du vent" loading="lazy"></button><figcaption>Valeurs propres en fonction du vent</figcaption></figure><figure class=""><button type="button"><img src="../../assets/img/milan-wind-rms.jpg" alt="Réponse RMS du tablier en fonction de la vitesse du vent, pic vers 67 m/s" loading="lazy"></button><figcaption>Réponse au vent turbulent</figcaption></figure></div></div>
+          <div class="course-body">
+            <h2>Wind Engineering</h2>
+            <p class="prof">Prof. Daniele Rocchi</p>
+            <p><b>Le cours.</b> L’action du vent sur les structures : vent moyen et turbulence, instabilités aéroélastiques comme le flottement, réponse au vent turbulent.</p>
+            <p><b>Le projet.</b> L’aéroélasticité du pont de la baie d’Izmit (Turquie), en groupe de cinq : d’abord un modèle de section à trois degrés de liberté, puis le pont complet décrit par ses modes propres.</p>
+            <ul class="mini">
+              <li><span class="v">66 m/s</span><span>flottement, modèle de section</span></li>
+              <li><span class="v">≈ 81 m/s</span><span>flottement, pont complet</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <p class="credit">Graphiques tirés de nos rapports de groupe. Schémas de principe redessinés pour le site.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <div id="parcours" data-view data-title="Parcours et compétences" data-nav="parcours">
+  <header class="p-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d’Ariane"><a href="#accueil">Accueil</a><span aria-current="page">Parcours</span></nav>
+      <h1 id="parcours-t" tabindex="-1">Parcours</h1>
+      <p class="p-lede">Formation, expériences et engagements, du plus récent au plus ancien.</p>
+      <p class="p-jump"><a href="#competences">Compétences</a><a href="#a-cote">En dehors des cours</a></p>
+    </div>
+  </header>
+  <section class="sec" aria-labelledby="parcours-t">
+    <div class="wrap">
+      <div class="lanes" aria-hidden="true"><span>Formation</span><span>Expériences</span></div>
+      <ol class="tl">
+        <li class="x now"><div>
+          <span class="when">Fév. – juil. 2027</span>
+          <h2>Stage de fin d’études <span class="tag">Expérience</span></h2>
+          <p class="where">Qualité industrielle, Fougères</p>
+          <p>Standardiser les programmes de validation industrielle : harmoniser les processus existants et adapter le document PPAP, avec de nombreux interlocuteurs.</p>
+        </div></li>
+        <li class="x"><div>
+          <span class="when">Juil. – août 2026</span>
+          <h2>Stryker <span class="tag">Expérience</span></h2>
+          <p class="where">Contrôle qualité en cours de production, intérim</p>
+          <p>Contrôle d’implants d’épaule selon un plan de contrôle : machine à mesurer tridimensionnelle, rugosimètre, pied à coulisse. Ce que j’en retiens : une mesure ne vaut que si la méthode est la même d’un contrôleur à l’autre.</p>
+        </div></li>
+        <li class="f"><div>
+          <span class="when">Fév. – juil. 2026</span>
+          <h2>Politecnico di Milano <span class="tag">Formation</span></h2>
+          <p class="where">Semestre Erasmus, ingénierie aérospatiale</p>
+          <p>Analyse structurelle et dynamique des structures aérospatiales, Machine Design, Wind Engineering. Cours en anglais. <a class="more" href="#milan">Voir les cours</a></p>
+        </div></li>
+        <li class="x"><div>
+          <span class="when">2026</span>
+          <h2>PoliSpace <span class="tag">Engagement</span></h2>
+          <p class="where">Ingénieur structures, ballon stratosphérique GEM-GCR</p>
+          <p>Conception de l’habitat des cultures cellulaires, dossier de candidature BEXUS pour l’ESA. <a href="#gem-gcr">Voir le projet</a></p>
+        </div></li>
+        <li class="x"><div>
+          <span class="when">Juin – sept. 2025</span>
+          <h2>Expleo, pour Sigmacabin <span class="tag">Expérience</span></h2>
+          <p class="where">Stage ingénieur bureau d’études, Gières</p>
+          <p>Reconception d’une quille de cabine, assemblage virtuel complet d’une cabine sous NX, gestion des révisions dans Teamcenter. <a href="#expleo">Voir le projet</a></p>
+        </div></li>
+        <li class="f"><div>
+          <span class="when">2024 – 2027</span>
+          <h2>ECAM LaSalle, Lyon <span class="tag">Formation</span></h2>
+          <p class="where">Ingénieur généraliste, formation Arts et Métiers, spécialité Usine du Futur</p>
+          <p>Entrée en 3<sup>e</sup> année en 2024. Certification supply chain CSCA (ASCM) en préparation.</p>
+          <details>
+            <summary>Les cours suivis</summary>
+            <ul>
+              <li><b>5<sup>e</sup> année, en cours :</b> Lean Development, supply chain, Stratégie et Management de l’Innovation en mode projet, finance, éthique de l’ingénieur.</li>
+              <li><b>4<sup>e</sup> année :</b> robotisation industrielle, maintenance, supply chain, simulation de ligne de production, recherche opérationnelle, mécanique vibratoire, transferts thermiques, entrepreneuriat.</li>
+              <li><b>3<sup>e</sup> année :</b> fabrication et méthodes, organisation industrielle, RDM et calcul des structures, matériaux, CAO, maîtrise statistique des procédés, automatique, bases de données, introduction à l’IA.</li>
+            </ul>
+          </details>
+        </div></li>
+        <li class="x"><div>
+          <span class="when">Depuis 2024</span>
+          <h2>Formula Student ECAM <span class="tag">Engagement</span></h2>
+          <p class="where">Ingénieur conception châssis</p>
+          <p>Châssis tubulaire paramétré, calculs de masse et de centrage, recherche des partenaires de fabrication. <a href="#efst">Voir le projet</a></p>
+        </div></li>
+        <li class="f"><div>
+          <span class="when">2023 – 2024</span>
+          <h2>Prépa ATS <span class="tag">Formation</span></h2>
+          <p class="where">Lycée Édouard Branly, Lyon</p>
+          <p>La passerelle des bacheliers techniques vers les écoles d’ingénieurs.</p>
+        </div></li>
+        <li class="x"><div>
+          <span class="when">Depuis 2022</span>
+          <h2>KBE, ma micro-entreprise <span class="tag">Expérience</span></h2>
+          <p class="where">Fondateur, bureau d’études et conception mécanique</p>
+          <p>Modélisation 3D, mise en plan et reconstitution de géométrie, menées en parallèle de mes études. 514 heures facturées à un industriel de l’Isère.</p>
+        </div></li>
+        <li class="x"><div>
+          <span class="when">Mai – juil. 2022</span>
+          <h2>Stage de BTS <span class="tag">Expérience</span></h2>
+          <p class="where">Construction métallique, chez un industriel de l’Isère</p>
+          <p>Mât de brise-roche, rack à tôle, hotte d’aspiration : de la 3D à l’atelier. <a href="#ouvrages-acier">Voir le projet</a></p>
+        </div></li>
+        <li class="f"><div>
+          <span class="when">2021 – 2023</span>
+          <h2>BTS Conception de Produits Industriels <span class="tag">Formation</span></h2>
+          <p class="where">Lycée Gaspard Monge, Chambéry</p>
+          <p>Félicitations des enseignants.</p>
+        </div></li>
+        <li class="f"><div>
+          <span class="when">2018 – 2021</span>
+          <h2>Bac pro Étude et Définition de Produits Industriels <span class="tag">Formation</span></h2>
+          <p class="where">Lycée Pablo Neruda</p>
+          <p>Mention bien.</p>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt" id="competences" aria-labelledby="comp-t">
+    <div class="wrap">
+      <h2 class="h2" id="comp-t">Compétences</h2>
+      <p class="intro-p">Chaque outil avec l’endroit où je m’en suis servi, en stage ou en projet.</p>
+      <table class="skills">
+        <thead><tr><th scope="col">Domaine</th><th scope="col">Outils et méthodes</th><th scope="col">Où je les ai utilisés</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">CAO et PLM</th><td>Siemens NX, Teamcenter, SAP, CATIA, SolidWorks, Creo, Fusion 360, AutoCAD</td><td>Expleo, KBE, Formula Student, ECAM, BTS</td></tr>
+          <tr><th scope="row">Calcul et simulation</th><td>Abaqus, Matlab, RDM, calculs de masse, de centrage et d’inerties</td><td>Politecnico di Milano, Formula Student, ECAM</td></tr>
+          <tr><th scope="row">Qualité</th><td>AMDEC, ISO 9001, MSP, Cp/Cpk, 8D, QRQC, 5 Pourquoi, Ishikawa, Pareto, Six Sigma</td><td>Stryker, ECAM</td></tr>
+          <tr><th scope="row">Métrologie</th><td>Machine à mesurer tridimensionnelle, rugosimètre, pied à coulisse, plan de contrôle</td><td>Stryker</td></tr>
+          <tr><th scope="row">Amélioration continue</th><td>Kaizen, 5S, TPM, Lean Development</td><td>ECAM</td></tr>
+          <tr><th scope="row">Ingénierie système</th><td>SysML, analyse fonctionnelle, cahier des charges fonctionnel</td><td>BTS, ECAM, AuraFlow</td></tr>
+          <tr><th scope="row">Données</th><td>Excel (tableaux croisés, RECHERCHEV), Power BI, bases de SQL</td><td>Expleo, ECAM</td></tr>
+          <tr><th scope="row">Supply chain</th><td>Approvisionnement, gestion des stocks, The Fresh Connection, certification CSCA en préparation</td><td>ECAM</td></tr>
+        </tbody>
+      </table>
+      <ul class="langs">
+        <li><b>Français</b><span>Langue maternelle</span></li>
+        <li><b>Anglais</b><span>Semestre et projet associatif en anglais à Milan ; TOEIC B2 visé</span></li>
+        <li><b>Italien</b><span>Niveau B1, famille en Italie</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="a-cote" aria-labelledby="cote-t">
+    <div class="wrap">
+      <h2 class="h2" id="cote-t">En dehors des cours</h2>
+      <div class="side">
+        <div>
+          <h3>Ce que je partage</h3>
+          <ul class="repos">
+            <li><a href="https://github.com/ken38420/stage-ecam-ia" target="_blank" rel="noopener">
+              <span class="rn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>stage-ecam-ia</span>
+              <p>Un kit pour chercher son stage avec n’importe quelle IA, à partir de son seul CV. Partagé à ma promotion et aux 3<sup>e</sup> année Arts et Métiers.</p>
+            </a></li>
+            <li><a href="https://github.com/ken38420/maquette-vibratoire" target="_blank" rel="noopener">
+              <span class="rn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>maquette-vibratoire</span>
+              <p>Le modèle vibratoire d’un caisson et sa méthode de qualification, pour approfondir l’isolation vibratoire des équipements embarqués.</p>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ce qui me fait avancer</h3>
+          <ul class="sport">
+            <li><b>Wakeskate en compétition.</b> <span class="num">5<sup>e</sup></span> au championnat de France 2023, <span class="num">6<sup>e</sup></span> en 2022. Boursier du Fonds de dotation Boccard.</li>
+            <li><b>Sports de combat.</b> Plusieurs années de boxe thaïlandaise et de taekwondo.</li>
+            <li><b>Musculation.</b> Un entraînement structuré, cinq à six fois par semaine.</li>
+          </ul>
+          <blockquote><p>En wakeskate, on progresse en changeant un seul paramètre à la fois et en mesurant l’écart. C’est la même logique que j’applique en ingénierie, d’un protocole d’essai à un plan de contrôle.</p></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <section class="contact" id="contact" aria-labelledby="contact-t">
+    <div class="wrap">
+      <h2 id="contact-t">Écrivez-moi.</h2>
+      <p>Une question sur un projet, un échange sur votre industrie ou une opportunité après mon diplôme en 2027 : je réponds à chaque message. Pour une prestation de bureau d’études, <a class="more" href="../../entreprises/devis/">demandez un devis</a>.</p>
+      <a class="email" id="email" href="mailto:ken38420@gmail.com">ken38420@gmail.com</a>
+      <div class="ctas">
+        <button class="btn solid" type="button" id="copy">Copier l’adresse</button>
+        <a class="btn" href="https://www.linkedin.com/in/ken-flores-01949a240/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/ken38420" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="foot">
+        <p>© 2026 Ken Flores, Lyon.</p>
+        <p>Visuels issus de mes rapports de stage et de projet. Les modèles AuraFlow sont ceux de l’équipe du projet Léonard.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="lb" aria-label="Image agrandie">
+  <button class="lb-btn" type="button" id="lb-close">Fermer</button>
+  <button class="lb-btn" type="button" id="lb-prev" aria-label="Image précédente">‹</button>
+  <button class="lb-btn" type="button" id="lb-next" aria-label="Image suivante">›</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+</body>
+</html>
