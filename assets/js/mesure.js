@@ -56,7 +56,7 @@
   s.onerror = function(){ coupe = true; file.length = 0; };   /* bloqueur de publicité : on n'insiste pas */
   document.head.appendChild(s);
 
-  /* Les autres scripts du site annoncent leurs réussites : document.dispatchEvent(new CustomEvent('mesure', {detail: {nom: '…'}})). */
+  /* Les autres scripts du site annoncent leurs réussites (devis.js : « Devis : demande envoyée ») : document.dispatchEvent(new CustomEvent('mesure', {detail: {nom: '…'}})). */
   document.addEventListener('mesure', function(e){
     var d = e.detail || {};
     if(d.nom){ envoyer(d.nom, d.data); }
@@ -128,8 +128,4 @@
     ['input', 'change', 'pointerdown'].forEach(function(t){ document.removeEventListener(t, demo, true); });
   }
   ['input', 'change', 'pointerdown'].forEach(function(t){ document.addEventListener(t, demo, true); });
-
-  /* Devis : premier champ rempli (l'email préparé est annoncé par devis.js). */
-  var devis = document.getElementById('devis');
-  if(devis){ devis.addEventListener('input', function(){ envoyer('Devis : formulaire commencé'); }); }
 })();

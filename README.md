@@ -52,7 +52,7 @@ Le site compte ses visites avec [Umami](https://umami.is) (offre gratuite, donn�
 | `Clic : Envoyer une photo (haut)` | Bouton ou lien cliqué, avec l'endroit : menu, haut, offres, pièce 3D, bas, pied de page, barre mobile |
 | `Ouvert : …` | Bloc dépliant ouvert |
 | `Démo utilisée` | Il a touché au dessin ou au calcul de la page |
-| `Devis : formulaire commencé`, `email préparé`, `demande copiée` | Avancée dans la demande de devis. « Email préparé » est le chiffre qui compte |
+| `Devis : demande envoyée` | Une demande de devis est partie par le formulaire. C'est le chiffre qui compte |
 
 Chaque événement compte une fois par page vue. Nouvelle page : ajouter `<script src="../../assets/js/mesure.js" defer></script>` avant `</body>`. Un autre script annonce une réussite avec `document.dispatchEvent(new CustomEvent('mesure', {detail: {nom: 'Mon événement'}}))`.
 
