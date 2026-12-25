@@ -30,11 +30,31 @@ Aucun outil de build : GitHub Pages sert les fichiers tels quels.
 | `assets/css/entreprises.css`, `assets/js/devis.js`, `assets/js/solides.js`, `assets/js/tableau.js`, `assets/js/releve.js`, `assets/js/amdec.js`, `assets/js/pliage.js` | Mise en page, formulaire et démos à manipuler des pages intérieures |
 | `assets/brand/`, `favicon.ico` | Logos Enodeo (blanc, fond sombre, couleur) et icônes |
 | `assets/fonts/` | Police Sora et sa licence (OFL) |
+| `assets/js/mesure.js` | Mesure de fréquentation, chargée en bas de chaque page (voir plus bas) |
 | `sitemap.xml` | Liste des pages pour les moteurs de recherche, à compléter à chaque nouvelle page |
 | `googleaf6fbc7ef4a65761.html` | Preuve de propriété Google Search Console, à ne pas retirer (comme la balise `google-site-verification` de l'accueil) |
 | `archives/portfolio/` | Ancien portfolio d'étudiant de Ken Flores, archivé : aucun lien du site n'y mène et il n'est pas indexé. Il utilise `assets/css/site.css`, `piece-portfolio.css`, `assets/js/site.js`, `assets/js/orbit.js`, `assets/img/` et `assets/video/` |
 
-Nouvelle page : la créer dans `entreprises/`, charger `site.css`, `entreprises.css` puis `piece.css`, mettre `data-theme="light"` sur `<html>`, ajouter son fil d'Ariane JSON-LD, sa ligne dans `sitemap.xml` et son lien dans les pieds de page.
+Nouvelle page : la créer dans `entreprises/`, charger `site.css`, `entreprises.css` puis `piece.css`, mettre `data-theme="light"` sur `<html>`, ajouter son fil d'Ariane JSON-LD, sa ligne dans `sitemap.xml`, son lien dans les pieds de page et le script `mesure.js` avant `</body>`.
+
+## Mesure de fréquentation
+
+Le site compte ses visites avec [Umami](https://umami.is) (offre gratuite, données dans l'Union européenne), sans cookie : pas de bandeau de consentement. Tout est dans `assets/js/mesure.js`, chargé en bas de chaque page.
+
+- Réglage : la constante `ID` en tête du fichier reçoit l'identifiant du site donné par Umami. Vide, rien n'est chargé ni compté.
+- Rien n'est compté hors de `enodeo.fr`, ni quand le navigateur demande à ne pas être suivi, ni sur un appareil où l'on a cliqué « Ne pas compter mes visites » (page Mentions légales). À faire sur ses propres appareils pour ne pas fausser les chiffres.
+- Ce que le visiteur tape n'est jamais envoyé.
+
+| Événement dans Umami | Ce qu'il veut dire |
+| --- | --- |
+| `Temps : 10 s`, `30 s`, `1 min`, `3 min`, `10 min` | Le visiteur est resté au moins ce temps sur la page, onglet à l'écran |
+| `Défilement : moitié de la page`, `bas de la page` | Jusqu'où il a fait défiler |
+| `Clic : Envoyer une photo (haut)` | Bouton ou lien cliqué, avec l'endroit : menu, haut, offres, pièce 3D, bas, pied de page, barre mobile |
+| `Ouvert : …` | Bloc dépliant ouvert |
+| `Démo utilisée` | Il a touché au dessin ou au calcul de la page |
+| `Devis : formulaire commencé`, `email préparé`, `demande copiée` | Avancée dans la demande de devis. « Email préparé » est le chiffre qui compte |
+
+Chaque événement compte une fois par page vue. Nouvelle page : ajouter `<script src="../../assets/js/mesure.js" defer></script>` avant `</body>`. Un autre script annonce une réussite avec `document.dispatchEvent(new CustomEvent('mesure', {detail: {nom: 'Mon événement'}}))`.
 
 ## Skills Claude utilisés
 

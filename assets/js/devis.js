@@ -6,6 +6,8 @@
   var sujet = new URLSearchParams(location.search).get('sujet');
   if(sujet && f.type.querySelector('option[value="' + CSS.escape(sujet) + '"]')){ f.type.value = sujet; }
 
+  /* Annonce une réussite à mesure.js : seul le sujet choisi dans la liste part, jamais le texte saisi. */
+  function mesure(nom){ document.dispatchEvent(new CustomEvent('mesure', {detail: {nom: nom, data: {sujet: f.type.value}}})); }
   function erreur(champ, texte){
     var id = champ.id + '-err', p = document.getElementById(id);
     if(!texte){
@@ -46,6 +48,7 @@
     var m = message();
     location.href = 'mailto:ken38420@gmail.com?subject=' + encodeURIComponent(m.objet) + '&body=' + encodeURIComponent(m.corps);
     etat.textContent = 'Votre messagerie s’ouvre avec la demande déjà écrite : joignez vos fichiers, puis envoyez. Rien ne s’ouvre ? Copiez la demande et envoyez-la à ken38420@gmail.com.';
+    mesure('Devis : email préparé');
   });
   document.getElementById('copier').addEventListener('click', function(){
     if(!valide()){ return; }
@@ -54,6 +57,7 @@
     if(!navigator.clipboard){ ko(); return; }
     navigator.clipboard.writeText(texte).then(function(){
       etat.textContent = 'Demande copiée. Collez-la dans un email à ken38420@gmail.com et joignez vos fichiers.';
+      mesure('Devis : demande copiée');
     }, ko);
   });
 })();
