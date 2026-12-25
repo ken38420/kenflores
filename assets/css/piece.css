@@ -1,5 +1,5 @@
 /* Pages intérieures « Entreprises », direction « Pièce ». À charger après site.css et entreprises.css :
-   redéfinit leurs couleurs et leur police, sans toucher au portfolio. */
+   redéfinit leurs couleurs et leur police. Le portfolio le charge aussi, suivi de piece-portfolio.css. */
 @font-face{font-family:"Red Hat Display";font-style:normal;font-weight:300 900;font-display:swap;src:url("../fonts/red-hat-display-latin-wght-normal.woff2") format("woff2")}
 :root[data-theme="light"]{--paper:#fff;--tile:#EEF1FF;--ink:#0A1550;--ink-2:#414A7E;--rule:#C9D0F5;--blue:#1730C8;--blue-btn:#1730C8;--blue-btn-hover:#0F23A0;--blue-soft:#DEE4FF;--signal:#C22A12;--on-btn:#fff;
 --night:#1D3BEA;--night-2:#1730C8;--night-3:#2F4CF2;--sky:#fff;--on-night:#fff;--on-night-2:#DDE3FF;--line-night:rgba(255,255,255,.4);--glass:transparent;--glass-strong:#1730C8;--glass-edge:rgba(255,255,255,.6);--glass-hi:transparent;--signal-night:#FFC2B5;--night-shadow:transparent;

@@ -16,9 +16,9 @@
 
 ## Direction artistique
 
-« Altitude » : un ciel de stratosphère bleu nuit pour les en-têtes, le quadrillage et le cartouche d'un bureau d'études, du verre dépoli là où quelque chose passe derrière, la typo Archivo en largeur étendue pour les titres. En tête de page, la vraie vue éclatée de l'habitat GEM-GCR, en trait blanc. **En arrivant sur l'accueil**, les sept projets tournent en maquettes 3D autour du nom au fil du défilement, puis se rangent en vitrine juste avant la section Projets. Ce sont des maquettes simplifiées, modélisées en code d'après les schémas et les cotes des projets (pas les fichiers CAO d'origine), rendues avec [Three.js](https://threejs.org) r170 (licence MIT), embarqué dans `assets/js/vendor/`. Sans WebGL 2, sur un écran trop bas, avec « réduire les animations » ou si le chargement échoue, le haut de page reste la vue éclatée GEM-GCR en dessin.
+« Pièce », la même que les pages Entreprises : en-têtes en bleu vif uni (#1D3BEA), fond blanc, boutons blancs sur le bleu, police Red Hat Display hébergée sur le site (aucune police chargée chez un tiers). En tête de page, la vraie vue éclatée de l'habitat GEM-GCR, en trait blanc. **En arrivant sur l'accueil**, les sept projets tournent en maquettes 3D autour du nom au fil du défilement, puis se rangent en vitrine juste avant la section Projets. Ce sont des maquettes simplifiées, modélisées en code d'après les schémas et les cotes des projets (pas les fichiers CAO d'origine), rendues avec [Three.js](https://threejs.org) r170 (licence MIT), embarqué dans `assets/js/vendor/`. Sans WebGL 2, sur un écran trop bas, avec « réduire les animations » ou si le chargement échoue, le haut de page reste la vue éclatée GEM-GCR en dessin.
 
-Le site suit le mode clair ou sombre du système et respecte la préférence « réduire les animations ».
+Le site a un seul thème, clair, et respecte la préférence « réduire les animations ».
 
 ## Organisation
 
@@ -28,7 +28,8 @@ Aucun outil de build : GitHub Pages sert les fichiers tels quels.
 | --- | --- |
 | `entreprises/` | Pages commerciales de KBE : une page par offre, réalisations, demande de devis, mentions légales |
 | `assets/css/accueil.css`, `assets/js/accueil.js` | Accueil Entreprises, direction « Pièce » : une pièce 3D (Three.js) montrée de cinq façons, une par offre |
-| `assets/css/piece.css` | Couleurs et police de la direction « Pièce » pour les autres pages Entreprises, chargé après `entreprises.css` |
+| `assets/css/piece.css` | Couleurs et police de la direction « Pièce », chargé après `site.css` (portfolio) ou `entreprises.css` (pages Entreprises) |
+| `assets/css/piece-portfolio.css` | Ce qui est propre au portfolio dans la direction « Pièce » : héros, tuiles, frise |
 | `assets/css/entreprises.css`, `assets/js/devis.js`, `assets/js/solides.js`, `assets/js/tableau.js`, `assets/js/releve.js`, `assets/js/amdec.js`, `assets/fonts/` | Styles, formulaire, démos à manipuler (posage et chape en 3D, tableau de bord, relevés, AMDEC) et police de ces pages |
 | `sitemap.xml` | Liste des pages pour les moteurs de recherche, à compléter à chaque nouvelle page |
 | `index.html` | Tout le contenu, découpé en vues (`data-view`) ; l'ancre de l'URL choisit la vue affichée |
