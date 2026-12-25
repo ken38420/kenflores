@@ -15,6 +15,12 @@
   if(sujet && Object.prototype.hasOwnProperty.call(offres, sujet)){
     cadre.dataset.tallySrc += '&offre=' + encodeURIComponent(offres[sujet]);
   }
+  /* Envoi réussi : Tally prévient la page. On l'annonce à la mesure des visites (assets/js/mesure.js, si elle est chargée),
+     avec le sujet de l'adresse seulement. Rien de ce que le visiteur a saisi ne part d'ici. */
+  window.addEventListener('message', function(e){
+    if(e.origin !== 'https://tally.so' || typeof e.data !== 'string' || e.data.indexOf('Tally.FormSubmitted') === -1){ return; }
+    document.dispatchEvent(new CustomEvent('mesure', {detail: {nom: 'Devis : demande envoyée', data: {sujet: sujet || ''}}}));
+  });
   function direct(){ if(!cadre.getAttribute('src')){ cadre.src = cadre.dataset.tallySrc; } }
   var s = document.createElement('script');
   s.src = 'https://tally.so/widgets/embed.js';
