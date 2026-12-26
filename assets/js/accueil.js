@@ -3,7 +3,7 @@
    Three.js est chargé à part ; sans WebGL, une image fixe prend la place de la pièce. */
 {
 const can=document.getElementById('piece'),ouv=can.parentNode,rep=document.querySelector('.rep'),FOND=0x1D3BEA;
-const mots={outillage:['Je dessine le montage qui tient votre pièce.','400 à 2 000 €'],plans:['Vos plans, prêts pour l’atelier.','60 €/h'],tableau:['Vos chiffres d’atelier sur un seul écran.','Sur devis'],fai:['Chaque cote repérée, le dossier rempli.','Dès 300 €'],qualite:['On démonte le problème et on trouve la cause.','250 € la demi-journée']};
+const mots={outillage:['Je dessine le montage qui tient votre pièce.','400 à 2 000 €'],plans:['Vos plans, prêts pour l’atelier.','60 €/h'],tableau:['Vos chiffres d’atelier sur un seul écran.','Dès 1 250 €'],fai:['Chaque cote repérée, le dossier rempli.','Dès 300 €'],qualite:['On démonte le problème et on trouve la cause.','250 € la demi-journée']};
 const sujet={outillage:'outillage',plans:'plans',tableau:'powerbi',fai:'fai',qualite:'qualite'};
 const bts=[...document.querySelectorAll('.cinq button')],mot=document.getElementById('mot');
 let va=()=>{},courant='';

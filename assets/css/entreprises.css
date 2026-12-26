@@ -22,6 +22,7 @@ html{scroll-behavior:smooth}
 .p-hero .btn:not(.solid):hover{background:var(--night-3)}
 .p-hero .sch,.p-hero .tdb{--paper:var(--night-2);--tile:var(--night-3)}
 .note{margin:18px 0 0;font-size:14.5px;color:var(--ink-2)}
+.p-hero .libre{margin:22px 0 0;font-size:16px;color:var(--on-night-2)}.p-hero .libre a{color:var(--on-night);font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0;margin:-10px 0}
 
 /* tôle à plier */
 .pliage{margin:0}
