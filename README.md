@@ -23,7 +23,7 @@ Aucun outil de build : GitHub Pages sert les fichiers tels quels.
 | Fichier | Rôle |
 | --- | --- |
 | `index.html` | Accueil : le slogan, une pièce 3D, les cinq offres rangées en trois services (bureau d'études, production, qualité) avec leur prix de départ, les trois étapes. Aucune offre n'est affichée d'office : la pièce et les boutons suivent celle que le visiteur choisit. Une adresse peut en choisir une d'avance : `/#outillage`, `/#plans`, `/#tableau`, `/#fai`, `/#qualite` |
-| `entreprises/` | Une page par offre, calculateur de pliage, réalisations, études de cas, demande de devis, mentions légales. Les adresses n'ont pas changé : les liens déjà envoyés restent valables |
+| `entreprises/` | Une page par offre, calculateur de pliage, réalisations, études de cas, demande de devis, mentions légales, et `guides/` (articles pour les moteurs de recherche). Les adresses n'ont pas changé : les liens déjà envoyés restent valables |
 | `entreprises/index.html` | Simple renvoi vers l'accueil (l'ancien accueil était à cette adresse) |
 | `assets/css/accueil.css`, `assets/js/accueil.js` | Accueil : styles, pièce 3D ([Three.js](https://threejs.org) r170, licence MIT, dans `assets/js/vendor/`) et onglets des offres. Sans WebGL, une image fixe prend la place de la pièce |
 | `assets/css/piece.css` | Couleurs, police, boutons, ligne à boucle et pied de page des pages intérieures, chargé après `site.css` et `entreprises.css` |
@@ -36,7 +36,7 @@ Aucun outil de build : GitHub Pages sert les fichiers tels quels.
 | `googleaf6fbc7ef4a65761.html` | Preuve de propriété Google Search Console, à ne pas retirer (comme la balise `google-site-verification` de l'accueil) |
 | `archives/portfolio/` | Ancien portfolio d'étudiant de Ken Flores, archivé : aucun lien du site n'y mène et il n'est pas indexé. Il utilise `assets/css/site.css`, `piece-portfolio.css`, `assets/js/site.js`, `assets/js/orbit.js`, `assets/img/` et `assets/video/` |
 
-Nouvelle page : la créer dans `entreprises/`, charger `site.css`, `entreprises.css` puis `piece.css`, mettre `data-theme="light"` sur `<html>`, ajouter son fil d'Ariane JSON-LD, sa ligne dans `sitemap.xml`, son lien dans les pieds de page et le script `mesure.js` avant `</body>`.
+Nouvelle page : la créer dans `entreprises/`, charger `site.css`, `entreprises.css` puis `piece.css`, mettre `data-theme="light"` sur `<html>`, ajouter son fil d'Ariane JSON-LD, sa ligne dans `sitemap.xml`, son lien dans les pieds de page et le script `mesure.js` avant `</body>`. Un guide se lie depuis la page de son offre, pas depuis les pieds de page.
 
 ## Mesure de fréquentation
 
